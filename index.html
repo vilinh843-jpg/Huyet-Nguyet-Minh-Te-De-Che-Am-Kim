@@ -530,6 +530,7 @@
     .mini-tag--sss { border-color: var(--crimson-border); background: var(--crimson-soft); color: #FF8E9E; }
     .mini-tag--ss { border-color: var(--gold-border); background: var(--gold-soft); color: #F6D07C; }
     .mini-tag--s { border-color: var(--incense-border); background: var(--incense-soft); color: #79EFE0; }
+    .mini-tag--human { border-color: rgba(185, 181, 196, 0.38); background: rgba(185, 181, 196, 0.12); color: #E2DFEC; }
 
     /* Form & XML Builder */
     .builder-layout {
@@ -939,11 +940,11 @@
         <div class="form-card">
           <div class="card-kicker" style="margin-bottom:8px;">Bước 1 · Chọn Xuất Thân Tài Chính</div>
           <div class="origin-picker" role="group" aria-label="Chọn xuất thân tài chính">
-            <button type="button" class="origin-btn" aria-pressed="true" data-origin="0">
+            <button type="button" class="origin-btn" aria-pressed="false" data-origin="0">
               <strong>Tay Trắng Lách Luật</strong>
               <span>5.000 MT · Mắt nhìn kẽ hở quy tắc</span>
             </button>
-            <button type="button" class="origin-btn" aria-pressed="false" data-origin="1">
+            <button type="button" class="origin-btn" aria-pressed="true" data-origin="1">
               <strong>Tiểu Tài Phiệt Âm Tệ</strong>
               <span>500.000 MT · Cổ phần Xưởng Vàng Mã</span>
             </button>
@@ -1160,8 +1161,8 @@
         { name: 'Tạ Vô Khuyết', gender: 'Nữ', group: 'king', rank: 'Quỷ Vương · SS', badge: 'ss', domain: 'Chợ Đêm Vô Diện', look: 'Cao 1m70, búi tóc cài trâm xương trắng, mặt nạ hồ ly sơn mài nứt viền vàng, cầm tẩu thuốc nhả khói đỏ, mùi trầm cổ và mưa đêm.', vibe: 'Lạnh nhạt, nói ít trúng tim đen, nắm giữ 70% tin mật và lối vào Phó Bản lưu động của cả thành phố.', deal: 'Tin mật Cấp S giá 100.000 – 500.000 MT; Khế Ước từ 20.000.000 MT · Có chấp niệm với kẻ dám tháo mặt nạ và nhìn thẳng vào mắt cô.' },
         { name: 'Bùi Khắc Minh', gender: 'Nam', group: 'general', rank: 'Quỷ Tướng · S', badge: 's', domain: 'Khách Sạn Tầng 13', look: 'Cao 1m88, vai rộng cơ bắp trong đồng phục quản gia đen ép sát cơ thể, cà vạt đỏ sẫm, bảng tên đồng số 13, mùi gỗ đàn hương và da thuộc.', vibe: 'Nghiêm khắc, kỷ luật. Tàn nhẫn với kẻ không tiền nhưng hễ bạn mua thẻ VIP, hắn hóa thành quản gia toàn năng tận tụy phục tùng.', deal: 'Mua quyền VIP 500.000 MT · Khế Ước S giá 3.000.000 MT (hoặc 1 đêm Phòng Tổng Thống).' },
         { name: 'Hứa Lạc Anh', gender: 'Nữ', group: 'general', rank: 'Quỷ Tướng · S', badge: 's', domain: 'Xưởng Đốt Tro Cũ', look: 'Cao 1m68, áo blouse trắng vương tro xanh ma hỏa ngoài váy ôm đen, kính tròn mảnh, tay cầm ống Hương Khí phát sáng, mùi cồn lạnh và thảo dược.', vibe: 'Dịu dàng đến rợn người — nhà nghiên cứu đầu tiên chạm tới công nghệ đốt Minh Tệ thành Hương Khí của Năm thứ 10.', deal: 'Chữa thương 50.000 – 200.000 MT · Bán ống Hương Khí thô 5.000.000 MT (hoặc đổi bằng buổi khám nghiệm kín cửa).' },
-        { name: 'Cố Hoài An', gender: 'Nam', group: 'human', rank: 'Nhân Loại · Tài Phiệt', badge: 'ss', domain: 'Liên Minh Tài Phiệt Minh Tệ', look: 'Cao 1m84, vest xanh than đặt may, đồng hồ bạch kim, luôn có 2 Quỷ Chấp Luật đeo mặt nạ thuê bằng Minh Tệ theo sau.', vibe: 'Thực dụng, tàn nhẫn, con người giàu nhất Vĩnh Dạ Thành hiện tại — vừa là đối thủ tranh bá vừa là con mồi hấp dẫn để lật đổ.', deal: 'Đấu thương vụ hàng chục triệu MT — có thể liên minh, thu mua tập đoàn hoặc ép hắn ký giấy bán thân khi phá sản.' },
-        { name: 'Kiều Mạn Như', gender: 'Nữ', group: 'human', rank: 'Nhân Loại · Môi Giới', badge: 's', domain: 'Chợ Đêm Vô Diện', look: 'Cao 1m69, tóc bob highlight đỏ rượu, áo khoác da đen, thắt lưng gài dao găm âm khí, mùi cà phê đen và da thuộc.', vibe: 'Lanh lợi, miệng sắc, đã sống sót qua 12 Phó Bản nhờ thuộc nằm lòng khe hở Luật Năm 1 — cánh tay phải đắc lực nếu chia lợi nhuận sòng phẳng.', deal: 'Phí dẫn đường Phó Bản 20.000 – 100.000 MT hoặc chia 20% chiến lợi phẩm.' }
+        { name: 'Cố Hoài An', gender: 'Nam', group: 'human', rank: 'Nhân Loại · Tài Phiệt', badge: 'human', domain: 'Liên Minh Tài Phiệt Minh Tệ', look: 'Cao 1m84, vest xanh than đặt may, đồng hồ bạch kim, luôn có 2 Quỷ Chấp Luật đeo mặt nạ thuê bằng Minh Tệ theo sau.', vibe: 'Thực dụng, tàn nhẫn, con người giàu nhất Vĩnh Dạ Thành hiện tại — vừa là đối thủ tranh bá vừa là con mồi hấp dẫn để lật đổ.', deal: 'Đấu thương vụ hàng chục triệu MT — có thể liên minh, thu mua tập đoàn hoặc ép hắn ký giấy bán thân khi phá sản.' },
+        { name: 'Kiều Mạn Như', gender: 'Nữ', group: 'human', rank: 'Nhân Loại · Môi Giới', badge: 'human', domain: 'Chợ Đêm Vô Diện', look: 'Cao 1m69, tóc bob highlight đỏ rượu, áo khoác da đen, thắt lưng gài dao găm âm khí, mùi cà phê đen và da thuộc.', vibe: 'Lanh lợi, miệng sắc, đã sống sót qua 12 Phó Bản nhờ thuộc nằm lòng khe hở Luật Năm 1 — cánh tay phải đắc lực nếu chia lợi nhuận sòng phẳng.', deal: 'Phí dẫn đường Phó Bản 20.000 – 100.000 MT hoặc chia 20% chiến lợi phẩm.' }
       ];
 
       var ORIGINS = [
@@ -1241,19 +1242,80 @@
         '',
         'Hãy DỪNG CÂU CHUYỆN NGAY TẠI ĐÂY.',
         '- KHÔNG đẩy cốt truyện thêm, KHÔNG viết tiếp cảnh hay lời thoại mới.',
-        '- Chỉ dùng văn bản thuần, đề mục và gạch đầu dòng rõ ràng để tôi dễ đọc và chỉnh sửa.',
-        '- KHÔNG tóm tắt qua loa, KHÔNG làm mềm hóa tính cách các Ma Vương/Quỷ Vương/Tài Phiệt và KHÔNG bịa thêm chi tiết. Chi tiết nào không nhớ chắc ghi thẳng [Chưa rõ - cần người chơi bổ sung].',
+        '- Chỉ dùng văn bản thuần, đề mục và gạch đầu dòng rõ ràng để tôi dễ đọc, kiểm tra lại số dư Minh Tệ/Khế Ước và chỉnh sửa trước khi mang sang phòng chat mới.',
+        '- TUYỆT ĐỐI KHÔNG tóm tắt qua loa, KHÔNG làm mềm hóa tính cách quyền lực/thực dụng/bệnh kiều của các Ma Vương, Quỷ Vương, Tài Phiệt và KHÔNG bịa thêm chi tiết chưa từng xảy ra. Nếu có chi tiết nào không còn nhớ chắc chắn, ghi thẳng là [Chưa rõ - cần người chơi bổ sung].',
         '',
-        'Hãy viết bản HỒ SƠ CHUYỂN SINH đầy đủ theo đúng 9 MỤC:',
-        'I. KỶ NGUYÊN, MỐC THỜI GIAN & KHÔNG GIAN HIỆN TẠI (Năm 1 hay Năm 10 Hương Khí, tình trạng Luật Hạn Chế, địa điểm).',
-        'II. HỒ SƠ NHÂN VẬT & SỔ TÀI SẢN CHI TIẾT (Tên, giới tính, xưng hô — tuổi giữ nguyên để mở nếu chưa khai báo; số dư Minh Tệ chính xác, Hương Khí, tài sản/nợ, bí mật ĐÃ LỘ vs CHƯA LỘ).',
-        'III. DANH SÁCH KHẾ ƯỚC QUỶ DỊ & THUỘC HẠ ĐANG NẮM GIỮ (Tên Quỷ, cấp bậc, năng lực, cái giá, ai cầm kèo, vị trí Ấn Ký).',
-        'IV. BẢN ĐỒ QUAN HỆ 8 NHÂN VẬT TRỌNG TÂM (Mặc Huyền Dạ, Lục Tích Dao, Thẩm Yếm Ly, Tạ Vô Khuyết, Bùi Khắc Minh, Hứa Lạc Anh, Cố Hoài An, Kiều Mạn Như).',
-        'V. BIÊN NIÊN SỬ SỰ KIỆN, GIAO DỊCH LỚN & PHÓ BẢN ĐÃ QUA (kèm Cooldown Phó Bản tự kéo).',
-        'VI. TƯỜNG LỬA NHẬN THỨC (Ai ĐÃ BIẾT gì vs. Tuyệt đối CHƯA BIẾT gì).',
-        'VII. LỊCH SỬ THÂN MẬT 18+ & THẾ SWITCH 2 CHIỀU.',
-        'VIII. KHUNG HÌNH ĐÓNG BĂNG CỦA CẢNH HIỆN TẠI (trích 2–4 câu cuối cùng trước lúc dừng).',
-        'IX. GHI CHÚ VĂN PHONG, CHẾ ĐỘ (/nsfw, /mood, /length) & THỎA THUẬN RIÊNG.'
+        'Hãy viết bản HỒ SƠ CHUYỂN SINH đầy đủ, chính xác theo đúng 9 MỤC dưới đây:',
+        '',
+        '====================================================================',
+        'I. KỶ NGUYÊN, MỐC THỜI GIAN & KHÔNG GIAN HIỆN TẠI',
+        '====================================================================',
+        '- Kỷ nguyên hiện tại (Năm Thứ 1 · Tháng/Ngày/Giờ, hay đã chuyển sang giai đoạn nới lỏng / Năm Thứ 10 — Kỷ Nguyên Hương Khí):',
+        '- Tình trạng Quy Tắc Hạn Chế Năm Đầu & hệ thống tiền tệ đang áp dụng (Minh Tệ / Hương Khí):',
+        '- Địa điểm chính xác tại Vĩnh Dạ Thành (hoặc tên Phó Bản đang ở bên trong), thời tiết, ánh sáng Huyết Nguyệt và mùi hương:',
+        '',
+        '====================================================================',
+        'II. HỒ SƠ NHÂN VẬT CỦA TÔI & SỔ TÀI SẢN CHI TIẾT',
+        '====================================================================',
+        '- Tên, Giới tính, Cách xưng hô đang dùng (giữ nguyên tuổi nếu tôi từng tự khai báo; nếu để trống thì ghi [Để mở - trưởng thành]):',
+        '- Xuất thân tài chính, ngoại hình, trang phục hiện tại & tình trạng cơ thể (vết thương, Ấn Ký Khế Ước ở vị trí nào, dấu vết còn lại):',
+        '- Số dư Minh Tệ (MT) chính xác:',
+        '- Số lượng Hương Khí / Mảnh bản vẽ Máy Đốt Minh Tệ (nếu có):',
+        '- Tài sản, cổ vật, thẻ VIP, bất động sản/địa bàn đang sở hữu & khoản nợ (nếu đang vay Ngân Hàng Âm Phủ hoặc sòng bạc):',
+        '- Bí mật riêng của nhân vật tôi (ghi rõ phần nào ĐÃ LỘ, phần nào CHƯA LỘ):',
+        '',
+        '====================================================================',
+        'III. DANH SÁCH KHẾ ƯỚC QUỶ DỊ & THUỘC HẠ ĐANG NẮM GIỮ',
+        '====================================================================',
+        '- Liệt kê từng Khế Ước đã ký (Tên Quỷ Dị, Cấp bậc E→SSS, Năng lực nhận được, Cái giá đã trả/đang trả, Ai là chủ kèo, Vị trí Ấn Ký):',
+        '- Quỷ Dị đang thuê theo ngày/nhiệm vụ hoặc thuộc hạ con người đang phục vụ dưới trướng:',
+        '',
+        '====================================================================',
+        'IV. BẢN ĐỒ QUAN HỆ 8 NHÂN VẬT TRỌNG TÂM & THẾ LỰC',
+        '====================================================================',
+        'Ghi rõ trạng thái hiện tại, thái độ mặt ngoài vs. tính toán ngầm, mức độ hứng thú/chiếm hữu/nợ nần với từng người đã gặp (chưa gặp thì ghi [Chưa chạm mặt]):',
+        '1. Mặc Huyền Dạ (Ma Vương SSS · Tháp Huyết Nguyệt):',
+        '2. Lục Tích Dao (Ma Vương SSS · Sòng Bạc Vạn Quỷ):',
+        '3. Thẩm Yếm Ly (Quỷ Vương SS · Ngân Hàng Âm Phủ):',
+        '4. Tạ Vô Khuyết (Quỷ Vương SS · Chợ Đêm Vô Diện):',
+        '5. Bùi Khắc Minh (Quỷ Tướng S · Khách Sạn Tầng 13):',
+        '6. Hứa Lạc Anh (Quỷ Tướng S · Xưởng Đốt Tro Cũ):',
+        '7. Cố Hoài An (Nhân Loại · Liên Minh Tài Phiệt Minh Tệ):',
+        '8. Kiều Mạn Như (Nhân Loại · Môi Giới Chợ Đen):',
+        '- Nhân vật phụ/Quỷ Dị phát sinh thêm đáng chú ý (nếu có):',
+        '',
+        '====================================================================',
+        'V. BIÊN NIÊN SỬ SỰ KIỆN, GIAO DỊCH LỚN & PHÓ BẢN ĐÃ QUA',
+        '====================================================================',
+        '- Tóm tắt theo trình tự thời gian các thương vụ Minh Tệ lớn, lần lật kèo, lần đàm phán/ký khế ước và các Phó Bản đã vượt qua (hoặc đang kẹt bên trong).',
+        '- Các lời hứa, âm mưu, kẻ thù đang nhắm vào tôi hoặc nút thắt chưa giải quyết.',
+        '- Trạng thái Cooldown Phó Bản tự kéo hiện tại:',
+        '',
+        '====================================================================',
+        'VI. TƯỜNG LỬA NHẬN THỨC (AI BIẾT GÌ — AI CHƯA BIẾT GÌ)',
+        '====================================================================',
+        '1. ĐIỀU CÁC NHÂN VẬT ĐÃ BIẾT về tôi (ghi rõ AI biết và biết qua nguồn nào).',
+        '2. ĐIỀU MỌI NHÂN VẬT TUYỆT ĐỐI CHƯA BIẾT (bí mật hồ sơ, số tài sản giấu kín, suy nghĩ nội tâm, chuyện xảy ra khi họ vắng mặt).',
+        '',
+        '====================================================================',
+        'VII. LỊCH SỬ THÂN MẬT 18+ & THẾ SWITCH 2 CHIỀU',
+        '====================================================================',
+        '- Đã có tương tác thân mật/khế ước thân xác với nhân vật nào, tới giới hạn nào, địa điểm nào:',
+        '- Thế Switch đã diễn ra với từng người (họ cầm trịch hay tôi dùng Minh Tệ/khế ước/thắng cược lật kèo áp chế ngược; thái độ của họ ngay sau đó):',
+        '- Dấu vết vật lý hoặc điều khoản thân xác còn hiệu lực:',
+        '',
+        '====================================================================',
+        'VIII. KHUNG HÌNH ĐÓNG BĂNG CỦA CẢNH HIỆN TẠI',
+        '====================================================================',
+        '- Không gian chi tiết, ánh sáng, âm thanh và những người đang có mặt trong tầm nghe/nhìn.',
+        '- Vị trí đứng/ngồi, khoảng cách cơ thể, đạo cụ/Minh Tệ trên tay từng người ngay lúc dừng.',
+        '- Trích chính xác 2–4 câu hành động hoặc lời thoại CUỐI CÙNG vừa diễn ra ngay trước lúc dừng.',
+        '',
+        '====================================================================',
+        'IX. GHI CHÚ VĂN PHONG, CHẾ ĐỘ & THỎA THUẬN RIÊNG',
+        '====================================================================',
+        '- Chế độ hiện tại: /nsfw (đậm/nhẹ/tắt), /mood, /length.',
+        '- Mọi lưu ý riêng về nhịp độ, cách xưng hô hoặc gu tương tác tôi từng nhắc cần tiếp tục giữ nguyên.'
       ].join('\n');
 
       var MIGRATE_PART_2 = [
