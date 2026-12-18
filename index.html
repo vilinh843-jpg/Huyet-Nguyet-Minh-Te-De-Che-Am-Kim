@@ -967,7 +967,7 @@
       font-size: 0.92rem;
     }
 
-    /* Interactive Blood Moon Smartphone (Âm Cơ) — True Vertical Portrait */
+    /* Interactive Blood Moon Smartphone (Âm Cơ OS) — Home Screen -> Full App */
     .phone-showcase {
       display: grid;
       grid-template-columns: 320px minmax(0, 1fr);
@@ -978,25 +978,28 @@
     .hn-phone-demo {
       width: 320px;
       max-width: 100%;
-      height: 600px;
-      background: #09090F;
-      border: 2px solid var(--accent-border);
-      border-radius: 36px;
-      padding: 13px 13px 10px;
-      box-shadow: var(--shadow-deep), inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+      height: 610px;
+      background: #08080E;
+      border: 2.5px solid var(--accent-border);
+      border-radius: 40px;
+      padding: 10px;
+      box-shadow: var(--shadow-deep), inset 0 0 0 1px rgba(255, 255, 255, 0.06);
       display: flex;
       flex-direction: column;
-      gap: 9px;
       overflow: hidden;
     }
 
-    .p-home-bar {
-      width: 96px;
-      height: 4px;
-      border-radius: 99px;
-      background: rgba(255, 255, 255, 0.24);
-      margin: 4px auto 0;
-      flex-shrink: 0;
+    .p-os-screen {
+      flex: 1;
+      min-height: 0;
+      border-radius: 30px;
+      background:
+        radial-gradient(circle at 75% 12%, var(--orb-halo), transparent 48%),
+        radial-gradient(circle at 20% 85%, var(--accent-soft), transparent 50%),
+        linear-gradient(180deg, #120B12 0%, #090910 100%);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
     }
 
     .p-status {
@@ -1004,147 +1007,251 @@
       justify-content: space-between;
       align-items: center;
       font-family: var(--font-mono);
-      font-size: 0.7rem;
-      color: var(--text-muted);
-      padding: 2px 8px 8px;
-      border-bottom: 1px solid var(--line);
+      font-size: 0.68rem;
+      color: #D4CFE0;
+      padding: 9px 16px 6px;
+      flex-shrink: 0;
     }
 
     .p-notch {
-      width: 62px;
-      height: 6px;
+      width: 74px;
+      height: 18px;
       border-radius: 99px;
-      background: #1E1D2B;
+      background: #050508;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .p-stage {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .p-home-wrap {
+      flex: 1;
+      padding: 6px 14px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      overflow-y: auto;
+    }
+
+    .p-clock { text-align: center; margin-top: 2px; }
+    .p-clock-t {
+      font-family: var(--font-mono);
+      font-size: 2.35rem;
+      font-weight: 700;
+      line-height: 1;
+      color: #FAF6EE;
+    }
+    .p-clock-d {
+      font-size: 0.66rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #C8BFA8;
+      margin-top: 4px;
     }
 
     .p-notif {
+      width: 100%;
+      text-align: left;
       padding: 10px 12px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, var(--accent-2-soft), var(--accent-soft));
-      border: 1px solid var(--accent-2-border);
-      font-size: 0.78rem;
-      line-height: 1.45;
+      border-radius: 16px;
+      background: rgba(24, 14, 20, 0.9);
+      border: 1px solid var(--crimson-border);
+      font-size: 0.74rem;
+      line-height: 1.4;
       color: var(--text-primary);
+      cursor: pointer;
     }
 
     .p-notif strong {
       display: block;
-      font-size: 0.69rem;
+      font-size: 0.64rem;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--accent);
+      color: var(--gold);
       margin-bottom: 2px;
     }
 
-    .p-screen {
+    .p-icon-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px 8px;
+      margin-top: 4px;
+    }
+
+    .p-icon-btn {
+      background: transparent;
+      border: none;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      color: #DDD8E8;
+    }
+
+    .p-icon-btn:hover .p-sq { transform: translateY(-2px) scale(1.03); }
+
+    .p-sq {
+      position: relative;
+      width: 52px;
+      height: 52px;
+      border-radius: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #FAF6EE;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      transition: transform var(--ease);
+    }
+
+    .p-sq--c1 { background: linear-gradient(145deg, #D92B42, #7F1425); }
+    .p-sq--c2 { background: linear-gradient(145deg, #10B981, #065F46); }
+    .p-sq--c3 { background: linear-gradient(145deg, #E2B04A, #8C6216); }
+    .p-sq--c4 { background: linear-gradient(145deg, #8B5CF6, #4C1D95); }
+    .p-sq--c5 { background: linear-gradient(145deg, #EA580C, #7C2D12); }
+    .p-sq--c6 { background: linear-gradient(145deg, #E11D48, #4C0519); }
+    .p-sq--c7 { background: linear-gradient(145deg, #3B82F6, #1E3A8A); }
+    .p-sq--c8 { background: linear-gradient(145deg, #2DD4BF, #115E59); }
+
+    .p-icon-lbl { font-size: 0.64rem; font-weight: 600; text-align: center; }
+
+    .p-badge {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      min-width: 17px;
+      height: 17px;
+      padding: 0 4px;
+      border-radius: 99px;
+      background: #FF2E4C;
+      color: #FFFFFF;
+      font-size: 0.6rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1.5px solid #0B0B11;
+    }
+
+    .p-dock {
+      margin-top: auto;
+      padding: 8px 10px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      justify-content: space-around;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      color: var(--gold);
+    }
+
+    .p-app-full {
       flex: 1;
       min-height: 0;
+      display: flex;
+      flex-direction: column;
+      background: #0D0D15;
+    }
+
+    .p-app-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      background: #13131F;
+      border-bottom: 1px solid var(--line);
+      flex-shrink: 0;
+    }
+
+    .p-back-btn {
+      background: transparent;
+      border: none;
+      color: var(--gold);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 2px 6px 2px 0;
+    }
+
+    .p-app-title { font-size: 0.84rem; font-weight: 700; color: #FAF6EE; }
+
+    .p-app-body {
+      flex: 1;
       overflow-y: auto;
-      padding: 13px;
-      border-radius: 18px;
-      background: #12121C;
-      border: 1px solid var(--line);
-      font-size: 0.84rem;
+      padding: 12px 14px;
       display: flex;
       flex-direction: column;
       gap: 9px;
-    }
-
-    .p-screen-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-bottom: 7px;
-      border-bottom: 1px dashed var(--line-strong);
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--accent);
+      font-size: 0.8rem;
     }
 
     .p-bubble {
-      padding: 8px 10px;
-      border-radius: 10px;
+      padding: 9px 11px;
+      border-radius: 12px;
       background: #1B1B28;
       border-left: 2.5px solid var(--crimson);
       color: var(--text-primary);
-      font-size: 0.82rem;
+      font-size: 0.8rem;
     }
 
     .p-bubble--me {
-      background: rgba(226, 176, 74, 0.12);
+      background: rgba(226, 176, 74, 0.14);
       border-left: none;
       border-right: 2.5px solid var(--gold);
       text-align: right;
     }
 
-    .p-call-card {
-      padding: 12px;
-      border-radius: 12px;
-      background: linear-gradient(160deg, rgba(217, 43, 66, 0.16), rgba(14, 14, 22, 0.95));
-      border: 1px solid var(--crimson-border);
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .p-call-actions {
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-      margin-top: 4px;
-    }
-
-    .p-app-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 6px;
-      padding-top: 8px;
-      border-top: 1px solid var(--line);
-    }
-
-    .p-app-btn {
-      position: relative;
-      min-height: 46px;
-      padding: 6px 4px;
-      border-radius: 11px;
-      border: 1px solid var(--line);
-      background: #151521;
-      color: var(--text-secondary);
-      font-size: 0.7rem;
-      font-weight: 600;
-      cursor: pointer;
+    .p-call-full {
+      flex: 1;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 3px;
-      transition: all var(--ease);
+      text-align: center;
+      gap: 10px;
+      padding: 20px;
+      background: radial-gradient(circle at 50% 30%, rgba(217, 43, 66, 0.28), #0B0B12 72%);
     }
 
-    .p-app-btn:hover { border-color: var(--accent-border); color: var(--text-primary); }
-    .p-app-btn[aria-pressed="true"] {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-      color: #FAF6EE;
-    }
-
-    .p-badge {
-      position: absolute;
-      top: -4px;
-      right: -3px;
-      background: var(--crimson);
-      color: #FFFFFF;
-      font-size: 0.62rem;
+    .p-avatar {
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--crimson), var(--gold));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.7rem;
       font-weight: 700;
-      padding: 0 5px;
+      color: #09080C;
+      box-shadow: 0 0 28px rgba(217, 43, 66, 0.5);
+    }
+
+    .p-home-bar {
+      display: block;
+      width: 104px;
+      height: 4.5px;
+      border: none;
       border-radius: 99px;
-      line-height: 1.45;
+      background: rgba(255, 255, 255, 0.34);
+      margin: 7px auto 6px;
+      cursor: pointer;
+      flex-shrink: 0;
+      padding: 0;
     }
 
     @media (max-width: 860px) {
       .phone-showcase { grid-template-columns: 1fr; }
-      .hn-phone-demo { max-width: 380px; }
     }
 
     .toast {
@@ -1604,27 +1711,15 @@
 
           <div class="phone-showcase">
             <div class="hn-phone-demo" aria-label="Mô phỏng Điện Thoại Huyết Nguyệt Âm Cơ">
-              <div class="p-status">
-                <span>22:18</span>
-                <span class="p-notch" aria-hidden="true"></span>
-                <span>ÂM MẠNG · 94%</span>
+              <div class="p-os-screen">
+                <div class="p-status">
+                  <span>22:18</span>
+                  <span class="p-notch" aria-hidden="true"></span>
+                  <span>5G ÂM · 94%</span>
+                </div>
+                <div class="p-stage" id="phoneStage"></div>
+                <button type="button" class="p-home-bar" id="phoneHomeBarBtn" aria-label="Quay về Màn hình chính điện thoại" title="Về Màn hình chính"></button>
               </div>
-              <div class="p-notif" id="phoneNotif">
-                <strong>THÔNG BÁO MỚI · NGÂN HÀNG ÂM PHỦ</strong>
-                Thẩm Yếm Ly vừa gửi lời mời mở hạn mức 5.000.000 MT.
-              </div>
-              <div class="p-screen" id="phoneScreen"></div>
-              <div class="p-app-grid" role="group" aria-label="8 ứng dụng trên Âm Cơ">
-                <button type="button" class="p-app-btn" aria-pressed="true" data-phone-app="chat">Âm Tín<span class="p-badge">2</span></button>
-                <button type="button" class="p-app-btn" aria-pressed="false" data-phone-app="call">Âm Thoại<span class="p-badge">1</span></button>
-                <button type="button" class="p-app-btn" aria-pressed="false" data-phone-app="wallet">Ví Âm Kim</button>
-                <button type="button" class="p-app-btn" aria-pressed="false" data-phone-app="contract">Khế Ước</button>
-                <button type="button" class="p-app-btn" aria-pressed="false" data-phone-app="market">Chợ Đêm</button>
-                <button type="button" class="p-app-btn" aria-pressed="false" data-phone-app="instance">Phó Bản<span class="p-badge">!</span></button>
-                <button type="button" class="p-app-btn" aria-pressed="false" data-phone-app="map">Bản Đồ</button>
-                <button type="button" class="p-app-btn" aria-pressed="false" data-phone-app="burner">Lò Đốt</button>
-              </div>
-              <div class="p-home-bar" aria-hidden="true"></div>
             </div>
 
             <div class="card card--gold">
@@ -1845,7 +1940,7 @@
 
       var currentOriginIdx = 1;
       var currentSimMode = 'money';
-      var currentPhoneApp = 'chat';
+      var currentPhoneApp = 'home';
       var callState = 'ringing';
 
       function escapeXml(str) {
@@ -2017,81 +2112,154 @@
         }).join('');
       }
 
+      function openPhoneApp(app) {
+        currentPhoneApp = app;
+        renderPhoneApp();
+      }
+
       function renderPhoneApp() {
         var origin = ORIGINS[currentOriginIdx];
-        var notif = document.getElementById('phoneNotif');
-        var screen = document.getElementById('phoneScreen');
-        var incenseText = currentOriginIdx === 2 ? '1 tia Hương Khí' : '0 ống Hương Khí';
+        var stage = document.getElementById('phoneStage');
+        var incenseText = currentOriginIdx === 2 ? '1 tia' : '0';
 
+        if (currentPhoneApp === 'home') {
+          stage.innerHTML =
+            '<div class="p-home-wrap">' +
+              '<div class="p-clock">' +
+                '<div class="p-clock-t">22:18</div>' +
+                '<div class="p-clock-d">Năm Thứ 1 · Tháng 6 · Vĩnh Dạ Thành</div>' +
+              '</div>' +
+              '<button type="button" class="p-notif" data-open-app="chat">' +
+                '<strong>THÔNG BÁO MỚI · ÂM TÍN (2)</strong>' +
+                'Kiều Mạn Như &amp; Tạ Vô Khuyết vừa nhắn — bấm để mở thẳng ứng dụng.' +
+              '</button>' +
+              '<div class="p-icon-grid">' +
+                '<button type="button" class="p-icon-btn" data-open-app="chat"><span class="p-sq p-sq--c1">✉<span class="p-badge">2</span></span><span class="p-icon-lbl">Âm Tín</span></button>' +
+                '<button type="button" class="p-icon-btn" data-open-app="call"><span class="p-sq p-sq--c2">☎<span class="p-badge">1</span></span><span class="p-icon-lbl">Âm Thoại</span></button>' +
+                '<button type="button" class="p-icon-btn" data-open-app="wallet"><span class="p-sq p-sq--c3">◈</span><span class="p-icon-lbl">Ví Âm Kim</span></button>' +
+                '<button type="button" class="p-icon-btn" data-open-app="contract"><span class="p-sq p-sq--c4">✦</span><span class="p-icon-lbl">Khế Ước</span></button>' +
+                '<button type="button" class="p-icon-btn" data-open-app="market"><span class="p-sq p-sq--c5">⚖</span><span class="p-icon-lbl">Chợ Đêm</span></button>' +
+                '<button type="button" class="p-icon-btn" data-open-app="instance"><span class="p-sq p-sq--c6">⚠<span class="p-badge">!</span></span><span class="p-icon-lbl">Phó Bản</span></button>' +
+                '<button type="button" class="p-icon-btn" data-open-app="map"><span class="p-sq p-sq--c7">⌖</span><span class="p-icon-lbl">Bản Đồ</span></button>' +
+                '<button type="button" class="p-icon-btn" data-open-app="burner"><span class="p-sq p-sq--c8">♨</span><span class="p-icon-lbl">Lò Đốt</span></button>' +
+              '</div>' +
+              '<div class="p-dock"><span>SỐ DƯ: ' + escapeHtml(origin.mt) + '</span><span>HƯƠNG KHÍ: ' + escapeHtml(incenseText) + '</span></div>' +
+            '</div>';
+          stage.querySelectorAll('[data-open-app]').forEach(function (el) {
+            el.addEventListener('click', function () {
+              openPhoneApp(el.getAttribute('data-open-app'));
+            });
+          });
+          return;
+        }
+
+        var titles = {
+          chat: 'Âm Tín · Chat',
+          call: 'Âm Thoại · Call',
+          wallet: 'Ví Âm Kim · Wallet',
+          contract: 'Khế Ước Quỷ Dị',
+          market: 'Chợ Đêm Vô Diện',
+          instance: 'Radar Phó Bản',
+          map: 'Bản Đồ Vĩnh Dạ',
+          burner: 'Lò Đốt Hương Khí'
+        };
+
+        var bodyHtml = '';
         if (currentPhoneApp === 'chat') {
-          notif.innerHTML = '<strong>THÔNG BÁO ÂM TÍN · 2 TIN NHẮN MỚI</strong>Kiều Mạn Như và Quỷ Vương Tạ Vô Khuyết vừa gửi tin mật.';
-          screen.innerHTML =
-            '<div class="p-screen-head"><span>ÂM TÍN · HỘP THOẠI</span><span>TRỰC TUYẾN</span></div>' +
-            '<div class="p-bubble"><strong>Kiều Mạn Như:</strong> Cửa phụ Khách Sạn Tầng 13 vừa mở ở ngã tư phía Đông. Đi săn hay đứng ngoài thu thuế?</div>' +
-            '<div class="p-bubble"><strong>Tạ Vô Khuyết:</strong> Lầu trà Vô Diện còn giữ một vị trí bàn VIP. Mang đủ Minh Tệ thì lên.</div>' +
-            '<div class="p-bubble p-bubble--me">Đang tới. Chuẩn bị sẵn danh sách cổ vật cấp S.</div>';
+          bodyHtml =
+            '<div class="p-app-body">' +
+              '<div class="p-bubble"><strong>Kiều Mạn Như:</strong> Cửa phụ Khách Sạn Tầng 13 vừa mở ở ngã tư phía Đông. Đi săn hay đứng ngoài thu thuế?</div>' +
+              '<div class="p-bubble"><strong>Tạ Vô Khuyết:</strong> Lầu trà Vô Diện còn giữ một vị trí bàn VIP. Mang đủ Minh Tệ thì lên.</div>' +
+              '<div class="p-bubble p-bubble--me">Đang tới. Chuẩn bị sẵn danh sách cổ vật cấp S.</div>' +
+            '</div>' +
+            '<div style="padding:10px 14px;border-top:1px solid var(--line);background:#12121C;font-size:0.74rem;color:var(--text-muted);">Gõ tin nhắn trong phòng chat để hồi âm…</div>';
         } else if (currentPhoneApp === 'call') {
-          notif.innerHTML = '<strong>CUỘC GỌI ĐẾN · SÒNG BẠC HUYẾT DẠ</strong>Ma Vương Lục Tích Dao đang gọi tới Âm Cơ của bạn.';
           var statusLine = callState === 'answered'
             ? 'ĐANG KẾT NỐI · 00:14 — "Ghế VIP trống rồi, con bạc nhỏ."'
             : (callState === 'declined' ? 'ĐÃ TỪ CHỐI · Để lại 1 tin nhắn thoại.' : 'ĐANG ĐỔ CHUÔNG · Đường dây mã hóa Ma Vương');
-          screen.innerHTML =
-            '<div class="p-screen-head"><span>ÂM THOẠI · CUỘC GỌI</span><span>MÃ HÓA</span></div>' +
-            '<div class="p-call-card">' +
-              '<div style="font-family:var(--font-serif);font-size:1.35rem;font-weight:700;color:#FAF6EE;">Lục Tích Dao</div>' +
-              '<div style="font-size:0.76rem;color:#FF8E9E;">Ma Vương SSS · Sòng Bạc Vạn Quỷ</div>' +
+          bodyHtml =
+            '<div class="p-call-full">' +
+              '<div class="p-avatar">☎</div>' +
+              '<div style="font-family:var(--font-serif);font-size:1.5rem;font-weight:700;color:#FAF6EE;">Lục Tích Dao</div>' +
+              '<div style="font-size:0.75rem;color:#FF8E9E;">Ma Vương SSS · Sòng Bạc Vạn Quỷ</div>' +
               '<div style="font-size:0.78rem;color:var(--text-secondary);">' + escapeHtml(statusLine) + '</div>' +
-              '<div class="p-call-actions">' +
+              '<div style="display:flex;gap:12px;margin-top:18px;">' +
                 '<button type="button" class="btn btn--primary btn--sm" id="phoneAcceptBtn">Nghe máy</button>' +
                 '<button type="button" class="btn btn--sm" id="phoneDeclineBtn">Từ chối</button>' +
               '</div>' +
             '</div>';
-          document.getElementById('phoneAcceptBtn').addEventListener('click', function () {
+        } else if (currentPhoneApp === 'wallet') {
+          bodyHtml =
+            '<div class="p-app-body">' +
+              '<div style="padding:16px;border-radius:16px;background:linear-gradient(135deg,#1D1826,#0D0C12);border:1px solid var(--gold-border);">' +
+                '<div style="font-size:0.65rem;letter-spacing:0.1em;color:#C8BFA8;">NGÂN HÀNG ÂM PHỦ · HẮC PHIẾU</div>' +
+                '<div style="font-family:var(--font-serif);font-size:1.85rem;font-weight:700;color:var(--gold);margin:6px 0 2px;">' + escapeHtml(origin.mt) + '</div>' +
+                '<div style="font-family:var(--font-mono);font-size:0.76rem;color:var(--incense);">Hương Khí: ' + escapeHtml(incenseText) + '</div>' +
+              '</div>' +
+              '<div class="p-bubble"><strong>Tài sản sở hữu:</strong> ' + escapeHtml(origin.asset) + '</div>' +
+              '<div class="p-bubble"><strong>Hạn mức Ngân Hàng Âm Phủ:</strong> Thẩm Yếm Ly mở sẵn hạn mức vay 50.000.000 MT.</div>' +
+            '</div>';
+        } else if (currentPhoneApp === 'contract') {
+          bodyHtml =
+            '<div class="p-app-body">' +
+              '<div class="p-bubble">Chưa kích hoạt Ấn Ký Huyết Nguyệt. Luật Hạn Chế Năm 1 đang bảo hộ 100%.</div>' +
+              '<div class="p-bubble">Gợi ý: Thuê Bùi Khắc Minh (VIP 500.000 MT) hoặc ký Khế Ước Thân Xác để giảm 65% chi phí Minh Tệ.</div>' +
+            '</div>';
+        } else if (currentPhoneApp === 'market') {
+          bodyHtml =
+            '<div class="p-app-body">' +
+              '<div class="p-bubble"><strong>Chìa Khóa Vạn Năng (Cấp B):</strong> 180.000 MT</div>' +
+              '<div class="p-bubble"><strong>Bùa Ẩn Khí Hắc Kim (Cấp A):</strong> 450.000 MT</div>' +
+              '<div class="p-bubble"><strong>Ống Hương Khí Thô (Hiếm):</strong> 5.000.000 MT</div>' +
+            '</div>';
+        } else if (currentPhoneApp === 'instance') {
+          bodyHtml =
+            '<div class="p-app-body">' +
+              '<div class="p-bubble"><strong>Khách Sạn Tầng 13 (B–S):</strong> Thang máy tự sáng nút 13 cách bạn 600m.</div>' +
+              '<div class="p-bubble"><strong>Chuyến Tàu 00:44 (C–A):</strong> Mở sau 2 giờ 26 phút.</div>' +
+              '<div class="p-bubble"><strong>Cooldown tự kéo:</strong> 0 / 15 lượt.</div>' +
+            '</div>';
+        } else if (currentPhoneApp === 'map') {
+          bodyHtml =
+            '<div class="p-app-body">' +
+              '<div class="p-bubble"><strong>Đang đứng:</strong> Phố Cổ Chợ Đêm Vô Diện</div>' +
+              '<div class="p-bubble">• Sòng Bạc Huyết Dạ · 1,4 km<br>• Ngân Hàng Âm Phủ · 2,1 km<br>• Tháp Huyết Nguyệt &amp; Xưởng Đốt Tro · 3,8 km</div>' +
+            '</div>';
+        } else {
+          bodyHtml =
+            '<div class="p-app-body">' +
+              '<div class="p-bubble"><strong>Tỷ giá đốt sơ khai:</strong> 5.000.000 MT → 1 ống Hương Khí thô (Hứa Lạc Anh đang nghiên cứu).</div>' +
+              '<div class="p-bubble">Gõ <code>/tua sang Năm thứ 10</code> khi bạn muốn bước thẳng vào Kỷ Nguyên Hương Khí.</div>' +
+            '</div>';
+        }
+
+        stage.innerHTML =
+          '<div class="p-app-full">' +
+            '<div class="p-app-nav">' +
+              '<button type="button" class="p-back-btn" id="phoneBackBtn">‹ Trang chủ</button>' +
+              '<span class="p-app-title">' + escapeHtml(titles[currentPhoneApp] || 'Âm Cơ') + '</span>' +
+              '<span style="width:54px;"></span>' +
+            '</div>' +
+            bodyHtml +
+          '</div>';
+
+        document.getElementById('phoneBackBtn').addEventListener('click', function () {
+          openPhoneApp('home');
+        });
+
+        var acceptBtn = document.getElementById('phoneAcceptBtn');
+        var declineBtn = document.getElementById('phoneDeclineBtn');
+        if (acceptBtn) {
+          acceptBtn.addEventListener('click', function () {
             callState = 'answered';
             renderPhoneApp();
           });
-          document.getElementById('phoneDeclineBtn').addEventListener('click', function () {
+        }
+        if (declineBtn) {
+          declineBtn.addEventListener('click', function () {
             callState = 'declined';
             renderPhoneApp();
           });
-        } else if (currentPhoneApp === 'wallet') {
-          notif.innerHTML = '<strong>VÍ ÂM KIM · BIẾN ĐỘNG SỐ DƯ</strong>Tài khoản đồng bộ theo xuất thân ' + escapeHtml(origin.tier) + '.';
-          screen.innerHTML =
-            '<div class="p-screen-head"><span>VÍ ÂM KIM · NGÂN HÀNG ÂM PHỦ</span><span>HẠNG VIP</span></div>' +
-            '<div style="font-family:var(--font-serif);font-size:1.75rem;font-weight:700;color:var(--gold);">' + escapeHtml(origin.mt) + '</div>' +
-            '<div style="font-family:var(--font-mono);font-size:0.78rem;color:var(--incense);">Hương Khí: ' + escapeHtml(incenseText) + '</div>' +
-            '<div class="p-bubble"><strong>Lợi thế sở hữu:</strong> ' + escapeHtml(origin.asset) + '</div>' +
-            '<div style="font-size:0.76rem;color:var(--text-muted);">Hạn mức vay Thẩm Yếm Ly: Khả dụng tới 50.000.000 MT.</div>';
-        } else if (currentPhoneApp === 'contract') {
-          notif.innerHTML = '<strong>KHẾ ƯỚC QUỶ DỊ · ẤN KÝ</strong>Chưa có khế ước nào bị phá vỡ — Luật Năm 1 đang bảo hộ 100%.';
-          screen.innerHTML =
-            '<div class="p-screen-head"><span>QUẢN LÝ KHẾ ƯỚC</span><span>0 ĐANG KÝ</span></div>' +
-            '<div class="p-bubble">Chưa kích hoạt Ấn Ký Huyết Nguyệt. Bạn có thể ký bằng Minh Tệ thuần hoặc giảm 65% qua Khế Ước Thân Xác.</div>' +
-            '<div style="font-size:0.78rem;color:var(--text-secondary);">Gợi ý mở màn: Thuê Bùi Khắc Minh (VIP 500.000 MT) hoặc đàm phán tin mật với Tạ Vô Khuyết.</div>';
-        } else if (currentPhoneApp === 'market') {
-          notif.innerHTML = '<strong>CHỢ ĐÊM VÔ DIỆN · ĐẤU GIÁ</strong>3 món cổ vật Cấp B–S vừa lên kệ trước nửa đêm.';
-          screen.innerHTML =
-            '<div class="p-screen-head"><span>CHỢ ĐÊM · BẢNG GIÁ</span><span>TRỰC TIẾP</span></div>' +
-            '<div class="p-bubble"><strong>Chìa Khóa Vạn Năng (Cấp B):</strong> 180.000 MT</div>' +
-            '<div class="p-bubble"><strong>Bùa Ẩn Khí Hắc Kim (Cấp A):</strong> 450.000 MT</div>' +
-            '<div class="p-bubble"><strong>Ống Hương Khí Thô (Hiếm):</strong> 5.000.000 MT</div>';
-        } else if (currentPhoneApp === 'instance') {
-          notif.innerHTML = '<strong>CẢNH BÁO RADAR PHÓ BẢN</strong>Phát hiện 1 cánh cửa chồng lấn cách bạn 600m.';
-          screen.innerHTML =
-            '<div class="p-screen-head"><span>RADAR PHÓ BẢN</span><span>COOLDOWN: 0/15</span></div>' +
-            '<div class="p-bubble"><strong>Khách Sạn Tầng 13 (B–S):</strong> Thang máy tự sáng nút 13 tại ngã tư phía Đông.</div>' +
-            '<div class="p-bubble"><strong>Chuyến Tàu 00:44 (C–A):</strong> Mở sau 2 giờ 26 phút nữa.</div>';
-        } else if (currentPhoneApp === 'map') {
-          notif.innerHTML = '<strong>BẢN ĐỒ VĨNH DẠ THÀNH</strong>Vị trí hiện tại: Phố Cổ Chợ Đêm Vô Diện.';
-          screen.innerHTML =
-            '<div class="p-screen-head"><span>ĐỊNH VỊ 6 KHU VỰC</span><span>HUYẾT NGUYỆT</span></div>' +
-            '<div class="p-bubble">• Chợ Đêm Vô Diện (Đang đứng) · An toàn nếu có Minh Tệ<br>• Sòng Bạc Huyết Dạ · 1,4 km<br>• Ngân Hàng Âm Phủ · 2,1 km<br>• Tháp Huyết Nguyệt &amp; Xưởng Đốt Tro · 3,8 km</div>';
-        } else {
-          notif.innerHTML = '<strong>LÒ ĐỐT MINH TỆ · DỰ BÁO NĂM 10</strong>Phát hiện rò rỉ tia Hương Khí tại Xưởng Đốt Tro Cũ.';
-          screen.innerHTML =
-            '<div class="p-screen-head"><span>MÁY ĐỐT HƯƠNG KHÍ</span><span>NGUYÊN MẪU</span></div>' +
-            '<div class="p-bubble"><strong>Tỷ giá đốt sơ khai:</strong> 5.000.000 MT → 1 ống Hương Khí thô (Hứa Lạc Anh đang nghiên cứu).</div>' +
-            '<div style="font-size:0.78rem;color:var(--incense);">Mẹo: Gõ /tua sang Năm thứ 10 khi bạn muốn bước thẳng vào Kỷ Nguyên Hương Khí.</div>';
         }
       }
 
@@ -2131,7 +2299,7 @@
       function updateXmlPreview() {
         document.getElementById('xmlPreview').textContent = buildXmlString();
         syncBanknoteAndRail();
-        if (currentPhoneApp === 'wallet') renderPhoneApp();
+        if (currentPhoneApp === 'home' || currentPhoneApp === 'wallet') renderPhoneApp();
       }
 
       function setOrigin(idx) {
@@ -2244,14 +2412,8 @@
           copyText(MIGRATE_PART_2, 'Đã sao chép Lệnh Nạp Chuyển Sinh (Phần 2)!');
         });
 
-        document.querySelectorAll('[data-phone-app]').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            currentPhoneApp = btn.getAttribute('data-phone-app');
-            document.querySelectorAll('[data-phone-app]').forEach(function (b) {
-              b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
-            });
-            renderPhoneApp();
-          });
+        document.getElementById('phoneHomeBarBtn').addEventListener('click', function () {
+          openPhoneApp('home');
         });
 
         document.getElementById('copyPhoneCmdBtn').addEventListener('click', function () {
