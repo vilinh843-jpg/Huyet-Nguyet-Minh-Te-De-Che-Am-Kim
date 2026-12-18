@@ -967,6 +967,171 @@
       font-size: 0.92rem;
     }
 
+    /* Interactive Blood Moon Smartphone (Âm Cơ) */
+    .phone-showcase {
+      display: grid;
+      grid-template-columns: 360px minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .hn-phone-demo {
+      background: #0A0A10;
+      border: 1.5px solid var(--accent-border);
+      border-radius: 30px;
+      padding: 14px;
+      box-shadow: var(--shadow-deep), inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .p-status {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      padding: 2px 8px 8px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .p-notch {
+      width: 62px;
+      height: 6px;
+      border-radius: 99px;
+      background: #1E1D2B;
+    }
+
+    .p-notif {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent-2-soft), var(--accent-soft));
+      border: 1px solid var(--accent-2-border);
+      font-size: 0.78rem;
+      line-height: 1.45;
+      color: var(--text-primary);
+    }
+
+    .p-notif strong {
+      display: block;
+      font-size: 0.69rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 2px;
+    }
+
+    .p-screen {
+      min-height: 225px;
+      padding: 13px;
+      border-radius: 16px;
+      background: #12121C;
+      border: 1px solid var(--line);
+      font-size: 0.84rem;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .p-screen-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 7px;
+      border-bottom: 1px dashed var(--line-strong);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--accent);
+    }
+
+    .p-bubble {
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: #1B1B28;
+      border-left: 2.5px solid var(--crimson);
+      color: var(--text-primary);
+      font-size: 0.82rem;
+    }
+
+    .p-bubble--me {
+      background: rgba(226, 176, 74, 0.12);
+      border-left: none;
+      border-right: 2.5px solid var(--gold);
+      text-align: right;
+    }
+
+    .p-call-card {
+      padding: 12px;
+      border-radius: 12px;
+      background: linear-gradient(160deg, rgba(217, 43, 66, 0.16), rgba(14, 14, 22, 0.95));
+      border: 1px solid var(--crimson-border);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .p-call-actions {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .p-app-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+      padding-top: 8px;
+      border-top: 1px solid var(--line);
+    }
+
+    .p-app-btn {
+      position: relative;
+      min-height: 46px;
+      padding: 6px 4px;
+      border-radius: 11px;
+      border: 1px solid var(--line);
+      background: #151521;
+      color: var(--text-secondary);
+      font-size: 0.7rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      transition: all var(--ease);
+    }
+
+    .p-app-btn:hover { border-color: var(--accent-border); color: var(--text-primary); }
+    .p-app-btn[aria-pressed="true"] {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: #FAF6EE;
+    }
+
+    .p-badge {
+      position: absolute;
+      top: -4px;
+      right: -3px;
+      background: var(--crimson);
+      color: #FFFFFF;
+      font-size: 0.62rem;
+      font-weight: 700;
+      padding: 0 5px;
+      border-radius: 99px;
+      line-height: 1.45;
+    }
+
+    @media (max-width: 860px) {
+      .phone-showcase { grid-template-columns: 1fr; }
+      .hn-phone-demo { max-width: 380px; }
+    }
+
     .toast {
       position: fixed;
       right: 22px;
@@ -1083,7 +1248,7 @@
           <span class="tab-num">04</span> Lập Hồ Sơ XML
         </button>
         <button type="button" class="tab-btn" role="tab" id="tab-guide" aria-controls="panel-guide" aria-selected="false" data-tab="guide">
-          <span class="tab-num">05</span> Mở Màn &amp; Lệnh
+          <span class="tab-num">05</span> Lệnh &amp; Âm Cơ
         </button>
         <button type="button" class="tab-btn" role="tab" id="tab-migrate" aria-controls="panel-migrate" aria-selected="false" data-tab="migrate">
           <span class="tab-num">06</span> Chuyển Sinh
@@ -1363,23 +1528,12 @@
           </div>
         </section>
 
-        <!-- TAB 5: OPENING SCENES & COMMANDS -->
+        <!-- TAB 5: COMMANDS & BLOOD MOON PHONE -->
         <section class="panel" id="panel-guide" role="tabpanel" aria-labelledby="tab-guide">
           <div class="section-head">
             <div>
-              <h2>05 · Ba Cảnh Mở Màn Tham Khảo</h2>
-              <p>Mặc định mở màn tại <strong>Phố Cổ Chợ Đêm Vô Diện</strong>. Bạn cũng có thể sao chép Cảnh 2 hoặc Cảnh 3 dán kèm hồ sơ để bước thẳng vào địa bàn mình thích.</p>
-            </div>
-          </div>
-
-          <div id="scenesContainer"></div>
-
-          <div class="divider"></div>
-
-          <div class="section-head">
-            <div>
-              <h2>Bảng Lệnh Tiện Ích Khi Nhập Vai</h2>
-              <p>Chế độ thân mật 18+ được bật mặc định ở mức đậm nét (trực diện, không cắt cảnh, Switch 2 chiều). Có thể điều chỉnh bất cứ lúc nào:</p>
+              <h2>05 · Bảng Lệnh Tiện Ích &amp; Âm Cơ (Điện Thoại Huyết Nguyệt)</h2>
+              <p>Chế độ thân mật 18+ được bật mặc định ở mức đậm nét (trực diện, không cắt cảnh, Switch 2 chiều). Dùng lệnh <code>/phone</code> bất cứ lúc nào để mở điện thoại đầy đủ thông báo, chat, cuộc gọi, Ví Âm Kim và 8 ứng dụng.</p>
             </div>
           </div>
 
@@ -1392,6 +1546,10 @@
                 </tr>
               </thead>
               <tbody>
+                <tr>
+                  <td><strong>Mở Điện Thoại Huyết Nguyệt (Âm Cơ)</strong></td>
+                  <td><code>/phone</code> (tổng quan + thông báo đẩy) · <code>/phone chat</code> (tin nhắn Âm Tín) · <code>/phone call</code> (cuộc gọi Âm Thoại) · <code>/phone wallet</code> (Ví Âm Kim &amp; Hương Khí) · <code>/phone apps</code> (đầy đủ 8 ứng dụng)</td>
+                </tr>
                 <tr>
                   <td><strong>Điều chỉnh chế độ Thân Mật</strong></td>
                   <td><code>/nsfw đậm</code> (mặc định — trực diện, không cắt cảnh) · <code>/nsfw nhẹ</code> (gợi cảm, dừng trước thao tác trực diện) · <code>/nsfw tắt</code> (dừng ngay lập tức)</td>
@@ -1418,6 +1576,55 @@
                 </tr>
               </tbody>
             </table>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="section-head">
+            <div>
+              <h2>Xem Thử Âm Cơ — Điện Thoại Huyết Nguyệt</h2>
+              <p>Bấm trực tiếp vào từng ứng dụng bên dưới để xem giao diện Thông Báo Đẩy, Chat (Âm Tín), Cuộc Gọi (Âm Thoại), Ví Âm Kim (đồng bộ theo xuất thân bạn chọn) và 4 ứng dụng đặc thù của Vĩnh Dạ Thành.</p>
+            </div>
+          </div>
+
+          <div class="phone-showcase">
+            <div class="hn-phone-demo" aria-label="Mô phỏng Điện Thoại Huyết Nguyệt Âm Cơ">
+              <div class="p-status">
+                <span>22:18</span>
+                <span class="p-notch" aria-hidden="true"></span>
+                <span>ÂM MẠNG · 94%</span>
+              </div>
+              <div class="p-notif" id="phoneNotif">
+                <strong>THÔNG BÁO MỚI · NGÂN HÀNG ÂM PHỦ</strong>
+                Thẩm Yếm Ly vừa gửi lời mời mở hạn mức 5.000.000 MT.
+              </div>
+              <div class="p-screen" id="phoneScreen"></div>
+              <div class="p-app-grid" role="group" aria-label="8 ứng dụng trên Âm Cơ">
+                <button type="button" class="p-app-btn" aria-pressed="true" data-phone-app="chat">Âm Tín<span class="p-badge">2</span></button>
+                <button type="button" class="p-app-btn" aria-pressed="false" data-phone-app="call">Âm Thoại<span class="p-badge">1</span></button>
+                <button type="button" class="p-app-btn" aria-pressed="false" data-phone-app="wallet">Ví Âm Kim</button>
+                <button type="button" class="p-app-btn" aria-pressed="false" data-phone-app="contract">Khế Ước</button>
+                <button type="button" class="p-app-btn" aria-pressed="false" data-phone-app="market">Chợ Đêm</button>
+                <button type="button" class="p-app-btn" aria-pressed="false" data-phone-app="instance">Phó Bản<span class="p-badge">!</span></button>
+                <button type="button" class="p-app-btn" aria-pressed="false" data-phone-app="map">Bản Đồ</button>
+                <button type="button" class="p-app-btn" aria-pressed="false" data-phone-app="burner">Lò Đốt</button>
+              </div>
+            </div>
+
+            <div class="card card--gold">
+              <span class="card-kicker">Tính Năng Tự Động Trong Phòng Chat</span>
+              <h3>Vừa Là Điện Thoại · Vừa Là Thông Báo Đẩy</h3>
+              <p>Ngoài việc chủ động gõ <code>/phone</code>, chiếc <strong>Âm Cơ</strong> sẽ tự động bật lên như một thông báo đẩy ngay trong mạch truyện mỗi khi:</p>
+              <ul class="meta-list">
+                <li><strong>Tin nhắn Âm Tín:</strong> Ma Vương, Quỷ Vương hoặc môi giới Kiều Mạn Như nhắn tin báo kèo, đòi nợ hay hẹn gặp riêng.</li>
+                <li><strong>Cuộc gọi Âm Thoại:</strong> Nhận cuộc gọi đến trực tiếp giữa đêm khuya từ Sòng Bạc Huyết Dạ, Ngân Hàng Âm Phủ hay Khách Sạn Tầng 13.</li>
+                <li><strong>Biến động Ví Âm Kim:</strong> Hiển thị tức thì số dư Minh Tệ, Hắc Phiếu và Hương Khí mỗi khi bạn thanh toán, thu chiến lợi phẩm hoặc ký hợp đồng lớn.</li>
+                <li><strong>Cảnh báo Phó Bản &amp; Lò Đốt:</strong> Rung chuông báo cánh cửa Phó Bản vừa mở gần vị trí của bạn hoặc phát hiện tia Hương Khí rò rỉ.</li>
+              </ul>
+              <div class="btn-row" style="margin-top:8px;">
+                <button type="button" class="btn btn--accent btn--sm" id="copyPhoneCmdBtn">Sao chép lệnh /phone</button>
+              </div>
+            </div>
           </div>
         </section>
 
@@ -1522,24 +1729,6 @@
         { originIdx: 2, name: 'Hạ Thần', gender: 'Tự do (AnyPOV)', pronouns: 'tôi - ngài / anh / cô', look: 'Áo khoác dài màu tro bụi, đầu ngón tay luôn thoảng mùi tro giấy khét, ánh mắt trầm tĩnh khó đoán.', traits: 'Thâm sâu, kiên nhẫn, biết rõ giá trị khủng khiếp của Hương Khí và tính toán từng bước để thao túng cả hai kỷ nguyên.', switchPref: 'Linh hoạt Switch 2 chiều (thích vừa bị áp chế vừa dùng Minh Tệ/Khế ước lật kèo)', target: 'Hứa Lạc Anh, Mặc Huyền Dạ và Xưởng Đốt Tro Cũ', secret: 'Nhặt được mảnh bản vẽ Máy Đốt Minh Tệ khi vô tình đi lạc vào rìa Phó Bản Lò Đốt Tiền Đổ Nát — biết trước rằng đến Năm thứ 10, Hương Khí sẽ thay thế Minh Tệ giấy.' }
       ];
 
-      var SCENES = [
-        {
-          kicker: 'Cảnh 1 (Mặc định) · Phố Cổ Chợ Đêm Vô Diện',
-          title: 'Lời Mời Từ Tầng Hai Lầu Trà Vô Diện',
-          text: '*Năm Thứ 1 · Tháng 6 · Ngày 18 · 22:15 — Phố Cổ Chợ Đêm Vô Diện, Vĩnh Dạ Thành (Ánh Huyết Nguyệt đỏ thẫm rọi xuống mái ngói đen, mùi trầm hương, tro vàng mã và khói tẩu thuốc ngọt đắng quyện trong gió đêm)*\n\nHàng trăm chiếc đèn lồng giấy đỏ treo dọc con phố cổ khẽ đung đưa trong làn sương mỏng, đổ thứ ánh sáng lập lòe xuống những sạp gỗ bày kín cổ vật âm phủ, bùa máu và từng cọc Minh Tệ buộc dây đỏ. Phía cuối con hẻm, hai gã đàn ông mặc vest rách nát vừa quỳ sụp xuống trước một con Ác Quỷ Cấp C thân cao quá mái hiên — khẩu súng ngắn rơi lăn lóc bên cạnh vũng nước đen, vỏ đạn vương vãi vô ích, còn con quỷ chỉ chậm rãi đưa bàn tay xám ngắt lật xem mấy tờ Minh Tệ nhàu nát rồi khịt mũi quay đi khi đủ tiền mua mạng.\n\nNgay dưới mái hiên quán trà cũ đối diện sạp đổi Hắc Phiếu, Kiều Mạn Như tựa hông vào cột gỗ sơn son, áo khoác da đen mở phanh để lộ chuôi dao găm âm khí dắt ngang eo. Cô xoay tròn một đồng xu âm tệ giữa các ngón tay, ánh mắt sắc lẹm liếc nhanh qua đám đông nửa người nửa quỷ trước khi hướng thẳng về phía bạn:\n"Khách Sạn Tầng 13 vừa mở cửa phụ ở ngã tư phía Đông cách đây hai mươi phút, còn Ngân Hàng Âm Phủ thì đang gom gấp cổ vật cấp B trước nửa đêm. Tính đi săn một mẻ Minh Tệ lớn, hay định lên lầu hai mua thẳng tin mật từ chỗ bà Tạ?"\n\nVừa dứt câu, cánh cửa sổ gỗ chạm trổ trên tầng hai lầu trà ngay phía trên đầu chợt hé mở. Một làn khói thuốc màu đỏ thẫm thong thả trôi xuống theo gió đêm. Sau lớp mặt nạ hồ ly sơn mài nứt một đường viền vàng, Tạ Vô Khuyết chống một tay lên lan can gỗ, đầu tẩu thuốc dài gõ nhẹ hai tiếng cốc, cốc xuống bệ cửa:\n"Đứng dưới gió lạnh làm gì? Nếu trong túi có đủ Minh Tệ — hoặc có thứ gì thú vị hơn tiền giấy — thì bước lên đây."'
-        },
-        {
-          kicker: 'Cảnh 2 · Sòng Bạc Vạn Quỷ "Huyết Dạ"',
-          title: 'Ván Cược Bằng Hắc Phiếu & Thân Xác',
-          text: '*Năm Thứ 1 · Tháng 6 · Ngày 18 · 23:10 — Đại Sảnh VIP, Sòng Bạc Vạn Quỷ "Huyết Dạ" (Đèn chùm pha lê đỏ hắt sáng bàn bài bọc nhung đen, mùi rượu vang đỏ, khói thuốc ngọt gắt và tiếng chip vàng va lách tách)*\n\nTiếng nhạc jazz trầm đục chảy qua đại sảnh đá đen nạm vàng, nơi các thương nhân giàu sụ của nhân loại ngồi đối diện những bóng Quỷ Tướng mặc lễ phục chỉnh tề. Trên bàn bài trung tâm phủ nhung đen, một gã tài phiệt vừa thua sạch hai triệu Minh Tệ bị hai tên bảo vệ Quỷ Chấp Luật lặng lẽ kéo đi ký giấy bán thân mà không dám hé răng phản kháng.\n\nNgồi vắt chéo chân trên chiếc ghế bành cao ở đầu bàn, Lục Tích Dao khẽ xoay quân bài mạ vàng giữa những ngón tay sơn móng đỏ thẫm. Tà sườn xám nhung đen xẻ cao để lộ đường chân thon dài, mùi rượu vang và khói thuốc phả ra khi cô ngước mắt nhìn về phía bạn:\n"Ghế trống vừa có chủ mới rời đi rồi. Muốn ngồi xuống đặt cược bằng Minh Tệ, hay muốn thử chơi một ván lớn hơn — cược thẳng một đêm Khế Ước Thân Xác với tôi?"\n\nCách đó ba bước chân, Thẩm Yếm Ly trong bộ vest xám tro ba mảnh chỉnh tề khẽ đẩy gọng kính dây xích vàng. Đôi găng tay lụa trắng đặt gọn trên tập hợp đồng vay nợ bìa đen:\n"Nếu quý khách thiếu vốn cho ván bài của Ma Vương Lục, Ngân Hàng Âm Phủ luôn sẵn lòng giải ngân ngay tại chỗ năm triệu Minh Tệ — lãi suất tính theo tuần, hoặc thanh toán trực tiếp tại văn phòng riêng của tôi."'
-        },
-        {
-          kicker: 'Cảnh 3 · Rìa Xưởng Đốt Tro Cũ & Tháp Huyết Nguyệt',
-          title: 'Tia Hương Khí Đầu Tiên & Ánh Nhìn Của Ma Vương',
-          text: '*Năm Thứ 1 · Tháng 6 · Ngày 19 · 00:05 — Ranh Giới Đại Lộ Tài Phiệt & Xưởng Đốt Tro Cũ, Dưới Chân Tháp Huyết Nguyệt (Sương đêm pha ánh đỏ Huyết Nguyệt và vệt khói xanh ma hỏa mỏng, mùi giấy tiền cháy và cồn lạnh)*\n\nQua ô cửa kính vỡ của Xưởng Đốt Tro Cũ, một vệt sáng xanh lục ma hỏa bất chợt lóe lên rồi tắt ngấm — mang theo làn khói mảnh thơm lạnh lạ thường khiến những con Du Hồn lảng vảng gần đó đồng loạt rùng mình lùi xa ba thước. Cánh cửa sắt xưởng khẽ kéo hé. Hứa Lạc Anh bước ra trong chiếc áo blouse trắng vương tro xanh, tay nâng ống thủy tinh nhỏ vẫn còn đọng vệt sương ma hỏa:\n"Thật hiếm khi có khách tìm tới tận đây vào giờ này. Mùi của làn khói vừa rồi… bạn nhận ra nó đáng giá bao nhiêu tờ Minh Tệ chứ?"\n\nPhía đầu đường Đại Lộ Tài Phiệt, chiếc xe đen bọc thép của Cố Hoài An vừa đỗ sát lề với hai Quỷ Chấp Luật đeo mặt nạ thì cả hai tên vệ sĩ quỷ dị đột ngột run rẩy cúi rạp đầu xuống mặt đường. Trên tầng ban công đá đen của Tháp Huyết Nguyệt phía trên, Mặc Huyền Dạ đứng ngược sáng vầng trăng đỏ, giọng trầm lạnh rơi xuống giữa màn đêm:\n"Đốt tiền của ta để tạo ra thứ khói đó ngay dưới chân tháp… các ngươi định trả cái giá nào cho sự to gan này?"'
-        }
-      ];
-
       var MIGRATE_PART_1 = [
         '(OOC: LỆNH CHUYỂN SINH — TỔNG KẾT TOÀN BỘ HỒ SƠ ĐỂ CHUYỂN PHÒNG CHAT MỚI)',
         '',
@@ -1640,6 +1829,8 @@
 
       var currentOriginIdx = 1;
       var currentSimMode = 'money';
+      var currentPhoneApp = 'chat';
+      var callState = 'ringing';
 
       function escapeXml(str) {
         return String(str || '')
@@ -1810,27 +2001,82 @@
         }).join('');
       }
 
-      function renderScenes() {
-        var wrap = document.getElementById('scenesContainer');
-        wrap.innerHTML = SCENES.map(function (s, idx) {
-          return '<article class="scene-box">' +
-            '<div class="scene-head">' +
-              '<div>' +
-                '<span class="card-kicker">' + escapeHtml(s.kicker) + '</span>' +
-                '<h3 style="margin:4px 0 0;font-family:var(--font-serif);font-size:1.45rem;">' + escapeHtml(s.title) + '</h3>' +
-              '</div>' +
-              '<button type="button" class="btn btn--accent btn--sm" data-copy-scene="' + idx + '">Sao chép cảnh này</button>' +
-            '</div>' +
-            '<div class="scene-body">' + escapeHtml(s.text) + '</div>' +
-            '</article>';
-        }).join('');
+      function renderPhoneApp() {
+        var origin = ORIGINS[currentOriginIdx];
+        var notif = document.getElementById('phoneNotif');
+        var screen = document.getElementById('phoneScreen');
+        var incenseText = currentOriginIdx === 2 ? '1 tia Hương Khí' : '0 ống Hương Khí';
 
-        wrap.querySelectorAll('[data-copy-scene]').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            var idx = Number(btn.getAttribute('data-copy-scene'));
-            copyText(SCENES[idx].text, 'Đã sao chép ' + SCENES[idx].title + '!');
+        if (currentPhoneApp === 'chat') {
+          notif.innerHTML = '<strong>THÔNG BÁO ÂM TÍN · 2 TIN NHẮN MỚI</strong>Kiều Mạn Như và Quỷ Vương Tạ Vô Khuyết vừa gửi tin mật.';
+          screen.innerHTML =
+            '<div class="p-screen-head"><span>ÂM TÍN · HỘP THOẠI</span><span>TRỰC TUYẾN</span></div>' +
+            '<div class="p-bubble"><strong>Kiều Mạn Như:</strong> Cửa phụ Khách Sạn Tầng 13 vừa mở ở ngã tư phía Đông. Đi săn hay đứng ngoài thu thuế?</div>' +
+            '<div class="p-bubble"><strong>Tạ Vô Khuyết:</strong> Lầu trà Vô Diện còn giữ một vị trí bàn VIP. Mang đủ Minh Tệ thì lên.</div>' +
+            '<div class="p-bubble p-bubble--me">Đang tới. Chuẩn bị sẵn danh sách cổ vật cấp S.</div>';
+        } else if (currentPhoneApp === 'call') {
+          notif.innerHTML = '<strong>CUỘC GỌI ĐẾN · SÒNG BẠC HUYẾT DẠ</strong>Ma Vương Lục Tích Dao đang gọi tới Âm Cơ của bạn.';
+          var statusLine = callState === 'answered'
+            ? 'ĐANG KẾT NỐI · 00:14 — "Ghế VIP trống rồi, con bạc nhỏ."'
+            : (callState === 'declined' ? 'ĐÃ TỪ CHỐI · Để lại 1 tin nhắn thoại.' : 'ĐANG ĐỔ CHUÔNG · Đường dây mã hóa Ma Vương');
+          screen.innerHTML =
+            '<div class="p-screen-head"><span>ÂM THOẠI · CUỘC GỌI</span><span>MÃ HÓA</span></div>' +
+            '<div class="p-call-card">' +
+              '<div style="font-family:var(--font-serif);font-size:1.35rem;font-weight:700;color:#FAF6EE;">Lục Tích Dao</div>' +
+              '<div style="font-size:0.76rem;color:#FF8E9E;">Ma Vương SSS · Sòng Bạc Vạn Quỷ</div>' +
+              '<div style="font-size:0.78rem;color:var(--text-secondary);">' + escapeHtml(statusLine) + '</div>' +
+              '<div class="p-call-actions">' +
+                '<button type="button" class="btn btn--primary btn--sm" id="phoneAcceptBtn">Nghe máy</button>' +
+                '<button type="button" class="btn btn--sm" id="phoneDeclineBtn">Từ chối</button>' +
+              '</div>' +
+            '</div>';
+          document.getElementById('phoneAcceptBtn').addEventListener('click', function () {
+            callState = 'answered';
+            renderPhoneApp();
           });
-        });
+          document.getElementById('phoneDeclineBtn').addEventListener('click', function () {
+            callState = 'declined';
+            renderPhoneApp();
+          });
+        } else if (currentPhoneApp === 'wallet') {
+          notif.innerHTML = '<strong>VÍ ÂM KIM · BIẾN ĐỘNG SỐ DƯ</strong>Tài khoản đồng bộ theo xuất thân ' + escapeHtml(origin.tier) + '.';
+          screen.innerHTML =
+            '<div class="p-screen-head"><span>VÍ ÂM KIM · NGÂN HÀNG ÂM PHỦ</span><span>HẠNG VIP</span></div>' +
+            '<div style="font-family:var(--font-serif);font-size:1.75rem;font-weight:700;color:var(--gold);">' + escapeHtml(origin.mt) + '</div>' +
+            '<div style="font-family:var(--font-mono);font-size:0.78rem;color:var(--incense);">Hương Khí: ' + escapeHtml(incenseText) + '</div>' +
+            '<div class="p-bubble"><strong>Lợi thế sở hữu:</strong> ' + escapeHtml(origin.asset) + '</div>' +
+            '<div style="font-size:0.76rem;color:var(--text-muted);">Hạn mức vay Thẩm Yếm Ly: Khả dụng tới 50.000.000 MT.</div>';
+        } else if (currentPhoneApp === 'contract') {
+          notif.innerHTML = '<strong>KHẾ ƯỚC QUỶ DỊ · ẤN KÝ</strong>Chưa có khế ước nào bị phá vỡ — Luật Năm 1 đang bảo hộ 100%.';
+          screen.innerHTML =
+            '<div class="p-screen-head"><span>QUẢN LÝ KHẾ ƯỚC</span><span>0 ĐANG KÝ</span></div>' +
+            '<div class="p-bubble">Chưa kích hoạt Ấn Ký Huyết Nguyệt. Bạn có thể ký bằng Minh Tệ thuần hoặc giảm 65% qua Khế Ước Thân Xác.</div>' +
+            '<div style="font-size:0.78rem;color:var(--text-secondary);">Gợi ý mở màn: Thuê Bùi Khắc Minh (VIP 500.000 MT) hoặc đàm phán tin mật với Tạ Vô Khuyết.</div>';
+        } else if (currentPhoneApp === 'market') {
+          notif.innerHTML = '<strong>CHỢ ĐÊM VÔ DIỆN · ĐẤU GIÁ</strong>3 món cổ vật Cấp B–S vừa lên kệ trước nửa đêm.';
+          screen.innerHTML =
+            '<div class="p-screen-head"><span>CHỢ ĐÊM · BẢNG GIÁ</span><span>TRỰC TIẾP</span></div>' +
+            '<div class="p-bubble"><strong>Chìa Khóa Vạn Năng (Cấp B):</strong> 180.000 MT</div>' +
+            '<div class="p-bubble"><strong>Bùa Ẩn Khí Hắc Kim (Cấp A):</strong> 450.000 MT</div>' +
+            '<div class="p-bubble"><strong>Ống Hương Khí Thô (Hiếm):</strong> 5.000.000 MT</div>';
+        } else if (currentPhoneApp === 'instance') {
+          notif.innerHTML = '<strong>CẢNH BÁO RADAR PHÓ BẢN</strong>Phát hiện 1 cánh cửa chồng lấn cách bạn 600m.';
+          screen.innerHTML =
+            '<div class="p-screen-head"><span>RADAR PHÓ BẢN</span><span>COOLDOWN: 0/15</span></div>' +
+            '<div class="p-bubble"><strong>Khách Sạn Tầng 13 (B–S):</strong> Thang máy tự sáng nút 13 tại ngã tư phía Đông.</div>' +
+            '<div class="p-bubble"><strong>Chuyến Tàu 00:44 (C–A):</strong> Mở sau 2 giờ 26 phút nữa.</div>';
+        } else if (currentPhoneApp === 'map') {
+          notif.innerHTML = '<strong>BẢN ĐỒ VĨNH DẠ THÀNH</strong>Vị trí hiện tại: Phố Cổ Chợ Đêm Vô Diện.';
+          screen.innerHTML =
+            '<div class="p-screen-head"><span>ĐỊNH VỊ 6 KHU VỰC</span><span>HUYẾT NGUYỆT</span></div>' +
+            '<div class="p-bubble">• Chợ Đêm Vô Diện (Đang đứng) · An toàn nếu có Minh Tệ<br>• Sòng Bạc Huyết Dạ · 1,4 km<br>• Ngân Hàng Âm Phủ · 2,1 km<br>• Tháp Huyết Nguyệt &amp; Xưởng Đốt Tro · 3,8 km</div>';
+        } else {
+          notif.innerHTML = '<strong>LÒ ĐỐT MINH TỆ · DỰ BÁO NĂM 10</strong>Phát hiện rò rỉ tia Hương Khí tại Xưởng Đốt Tro Cũ.';
+          screen.innerHTML =
+            '<div class="p-screen-head"><span>MÁY ĐỐT HƯƠNG KHÍ</span><span>NGUYÊN MẪU</span></div>' +
+            '<div class="p-bubble"><strong>Tỷ giá đốt sơ khai:</strong> 5.000.000 MT → 1 ống Hương Khí thô (Hứa Lạc Anh đang nghiên cứu).</div>' +
+            '<div style="font-size:0.78rem;color:var(--incense);">Mẹo: Gõ /tua sang Năm thứ 10 khi bạn muốn bước thẳng vào Kỷ Nguyên Hương Khí.</div>';
+        }
       }
 
       function syncBanknoteAndRail() {
@@ -1869,6 +2115,7 @@
       function updateXmlPreview() {
         document.getElementById('xmlPreview').textContent = buildXmlString();
         syncBanknoteAndRail();
+        if (currentPhoneApp === 'wallet') renderPhoneApp();
       }
 
       function setOrigin(idx) {
@@ -1980,13 +2227,27 @@
         document.getElementById('copyMigrate2Btn').addEventListener('click', function () {
           copyText(MIGRATE_PART_2, 'Đã sao chép Lệnh Nạp Chuyển Sinh (Phần 2)!');
         });
+
+        document.querySelectorAll('[data-phone-app]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            currentPhoneApp = btn.getAttribute('data-phone-app');
+            document.querySelectorAll('[data-phone-app]').forEach(function (b) {
+              b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+            });
+            renderPhoneApp();
+          });
+        });
+
+        document.getElementById('copyPhoneCmdBtn').addEventListener('click', function () {
+          copyText('/phone', 'Đã sao chép lệnh /phone!');
+        });
       }
 
       renderRanks();
       renderZones();
       renderInstances();
       renderChars('all');
-      renderScenes();
+      renderPhoneApp();
       document.getElementById('migratePart1').textContent = MIGRATE_PART_1;
       document.getElementById('migratePart2').textContent = MIGRATE_PART_2;
       setEra('year1');
