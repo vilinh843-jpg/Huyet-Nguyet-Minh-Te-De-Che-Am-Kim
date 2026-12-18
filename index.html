@@ -1250,6 +1250,158 @@
       padding: 0;
     }
 
+    /* Google Maps Dark-Mode UI inside Phone */
+    .p-gmap {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      background: #0C1018;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 24px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    .p-gsearch {
+      margin: 10px 10px 0;
+      padding: 8px 12px;
+      border-radius: 99px;
+      background: rgba(15, 17, 26, 0.94);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+      z-index: 3;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+    }
+
+    .p-groad {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .p-pin {
+      position: absolute;
+      z-index: 2;
+      background: transparent;
+      border: none;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transform: translate(-50%, -100%);
+      cursor: pointer;
+    }
+
+    .p-pdot {
+      width: 15px;
+      height: 15px;
+      border-radius: 50% 50% 50% 0;
+      transform: rotate(-45deg);
+      background: var(--crimson);
+      border: 2px solid #FAF6EE;
+      box-shadow: 0 0 12px rgba(217, 43, 66, 0.85);
+      transition: transform var(--ease);
+    }
+
+    .p-pin:hover .p-pdot { transform: rotate(-45deg) scale(1.18); }
+    .p-pdot--me { border-radius: 50%; transform: none; background: #3B82F6; box-shadow: 0 0 0 6px rgba(59, 130, 246, 0.28); }
+    .p-pin:hover .p-pdot--me { transform: scale(1.15); }
+    .p-pdot--gold { background: var(--gold); box-shadow: 0 0 12px rgba(226, 176, 74, 0.85); }
+    .p-pdot--teal { background: var(--incense); box-shadow: 0 0 12px rgba(45, 212, 191, 0.85); }
+
+    .p-ptag {
+      margin-top: 3px;
+      padding: 1px 6px;
+      border-radius: 6px;
+      background: rgba(9, 10, 16, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 0.58rem;
+      font-weight: 700;
+      color: #FAF6EE;
+      white-space: nowrap;
+    }
+
+    .p-gsheet {
+      position: relative;
+      z-index: 3;
+      background: #12131E;
+      border-top: 1px solid var(--gold-border);
+      border-radius: 18px 18px 0 0;
+      padding: 10px 13px 12px;
+      box-shadow: 0 -10px 24px rgba(0, 0, 0, 0.65);
+    }
+
+    .p-ghandle {
+      width: 34px;
+      height: 3.5px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.24);
+      margin: 0 auto 7px;
+    }
+
+    .p-wacts {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .p-wact {
+      text-align: center;
+      padding: 8px 4px;
+      border-radius: 10px;
+      background: #181826;
+      border: 1px solid var(--line);
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--gold);
+    }
+
+    .p-tx {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: #171724;
+      font-size: 0.74rem;
+    }
+
+    .p-cmeta { display: block; font-size: 0.62rem; color: var(--text-muted); margin-top: 3px; }
+    .p-compose { padding: 8px 10px; border-top: 1px solid var(--line); background: #12121C; display: flex; align-items: center; gap: 7px; }
+    .p-cbox { flex: 1; padding: 6px 10px; border-radius: 99px; background: #1B1B28; font-size: 0.7rem; color: var(--text-muted); }
+    .p-csend { width: 26px; height: 26px; border-radius: 50%; background: var(--gold); color: #09080C; display: flex; align-items: center; justify-content: center; font-size: 0.72rem; font-weight: 700; }
+
+    .p-sigil { padding: 12px; border-radius: 14px; background: radial-gradient(circle at 85% 20%, rgba(217, 43, 66, 0.28), #14101C 70%); border: 1px solid var(--crimson-border); display: flex; align-items: center; gap: 10px; }
+    .p-sring { width: 42px; height: 42px; border-radius: 50%; border: 2px solid var(--crimson); display: flex; align-items: center; justify-content: center; color: #FF8E9E; font-size: 1.15rem; box-shadow: 0 0 14px rgba(217, 43, 66, 0.5); flex-shrink: 0; }
+
+    .p-shop { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .p-item { padding: 9px; border-radius: 12px; background: #161624; border: 1px solid var(--line); display: flex; flex-direction: column; gap: 4px; font-size: 0.75rem; }
+    .p-itag { font-size: 0.6rem; font-weight: 700; color: #FF8E9E; text-transform: uppercase; }
+    .p-iprice { font-size: 0.74rem; font-weight: 700; color: var(--gold); font-family: var(--font-mono); }
+    .p-ibuy { margin-top: 2px; text-align: center; padding: 5px; border-radius: 7px; background: var(--gold-soft); border: 1px solid var(--gold-border); font-size: 0.66rem; font-weight: 700; color: #FAF6EE; cursor: pointer; }
+
+    .p-radar { position: relative; width: 144px; height: 144px; margin: 4px auto; border-radius: 50%; background: radial-gradient(circle, rgba(217, 43, 66, 0.22) 0%, rgba(14, 10, 16, 0.96) 72%); border: 1.5px solid rgba(217, 43, 66, 0.55); box-shadow: 0 0 24px rgba(217, 43, 66, 0.28); }
+    .p-rring { position: absolute; inset: 24px; border-radius: 50%; border: 1px dashed rgba(217, 43, 66, 0.4); }
+    .p-rring2 { position: absolute; inset: 52px; border-radius: 50%; border: 1px solid rgba(217, 43, 66, 0.45); }
+    .p-rblip { position: absolute; width: 9px; height: 9px; border-radius: 50%; background: #FF2E4C; box-shadow: 0 0 12px #FF2E4C; }
+    .p-pbar { height: 6px; border-radius: 99px; background: #1D1D2B; overflow: hidden; margin-top: 5px; }
+    .p-pfill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--crimson), var(--gold)); }
+    .p-pfill--teal { background: linear-gradient(90deg, #0F766E, var(--incense)); }
+
+    .p-furnace { padding: 14px; border-radius: 14px; background: radial-gradient(circle at 50% 0%, rgba(45, 212, 191, 0.26), #0E1418 75%); border: 1px solid var(--incense-border); text-align: center; }
+
     @media (max-width: 860px) {
       .phone-showcase { grid-template-columns: 1fr; }
     }
@@ -1942,6 +2094,14 @@
       var currentSimMode = 'money';
       var currentPhoneApp = 'home';
       var callState = 'ringing';
+      var selectedMapPinIdx = 1;
+
+      var MAP_PINS = [
+        { name: 'Chợ Đêm Vô Diện (Vị trí của bạn)', dist: '0 m · Đang đứng tại đây', info: 'Quỷ Vương Tạ Vô Khuyết · An toàn nếu có Minh Tệ', left: '30%', top: '52%', cls: 'p-pdot--me', tag: 'Bạn · Chợ Đêm' },
+        { name: 'Sòng Bạc Vạn Quỷ "Huyết Dạ"', dist: '1,4 km · 6 phút đi bộ', info: 'Ma Vương Lục Tích Dao · Cược Hắc Phiếu & Thân Xác', left: '72%', top: '34%', cls: '', tag: 'Sòng Bạc Huyết Dạ' },
+        { name: 'Ngân Hàng Âm Phủ & Đại Lộ Tài Phiệt', dist: '2,1 km · 9 phút', info: 'Quỷ Vương Thẩm Yếm Ly · Hạn mức vay 50.000.000 MT', left: '68%', top: '63%', cls: 'p-pdot--gold', tag: 'Ngân Hàng Âm Phủ' },
+        { name: 'Tháp Huyết Nguyệt & Xưởng Đốt Tro', dist: '3,8 km · 14 phút', info: 'Ma Vương Mặc Huyền Dạ · Phát hiện tia Hương Khí', left: '28%', top: '26%', cls: 'p-pdot--teal', tag: 'Tháp & Xưởng Đốt' }
+      ];
 
       function escapeXml(str) {
         return String(str || '')
@@ -2168,11 +2328,11 @@
         if (currentPhoneApp === 'chat') {
           bodyHtml =
             '<div class="p-app-body">' +
-              '<div class="p-bubble"><strong>Kiều Mạn Như:</strong> Cửa phụ Khách Sạn Tầng 13 vừa mở ở ngã tư phía Đông. Đi săn hay đứng ngoài thu thuế?</div>' +
-              '<div class="p-bubble"><strong>Tạ Vô Khuyết:</strong> Lầu trà Vô Diện còn giữ một vị trí bàn VIP. Mang đủ Minh Tệ thì lên.</div>' +
-              '<div class="p-bubble p-bubble--me">Đang tới. Chuẩn bị sẵn danh sách cổ vật cấp S.</div>' +
+              '<div class="p-bubble"><strong>Kiều Mạn Như:</strong> Cửa phụ Khách Sạn Tầng 13 vừa mở ở ngã tư phía Đông. Đi săn hay đứng ngoài thu thuế?<span class="p-cmeta">22:16</span></div>' +
+              '<div class="p-bubble"><strong>Tạ Vô Khuyết:</strong> Lầu trà Vô Diện còn giữ một vị trí bàn VIP. Mang đủ Minh Tệ thì lên.<span class="p-cmeta">22:17</span></div>' +
+              '<div class="p-bubble p-bubble--me">Đang tới. Chuẩn bị sẵn danh sách cổ vật cấp S.<span class="p-cmeta">22:18 · Đã xem</span></div>' +
             '</div>' +
-            '<div style="padding:10px 14px;border-top:1px solid var(--line);background:#12121C;font-size:0.74rem;color:var(--text-muted);">Gõ tin nhắn trong phòng chat để hồi âm…</div>';
+            '<div class="p-compose"><span class="p-cbox">Nhắn tin Âm Tín…</span><span class="p-csend">➤</span></div>';
         } else if (currentPhoneApp === 'call') {
           var statusLine = callState === 'answered'
             ? 'ĐANG KẾT NỐI · 00:14 — "Ghế VIP trống rồi, con bạc nhỏ."'
@@ -2192,44 +2352,73 @@
           bodyHtml =
             '<div class="p-app-body">' +
               '<div style="padding:16px;border-radius:16px;background:linear-gradient(135deg,#1D1826,#0D0C12);border:1px solid var(--gold-border);">' +
-                '<div style="font-size:0.65rem;letter-spacing:0.1em;color:#C8BFA8;">NGÂN HÀNG ÂM PHỦ · HẮC PHIẾU</div>' +
+                '<div style="display:flex;justify-content:space-between;font-size:0.62rem;letter-spacing:0.1em;color:#C8BFA8;"><span>HẮC PHIẾU VIP</span><span>•••• 8813</span></div>' +
                 '<div style="font-family:var(--font-serif);font-size:1.85rem;font-weight:700;color:var(--gold);margin:6px 0 2px;">' + escapeHtml(origin.mt) + '</div>' +
-                '<div style="font-family:var(--font-mono);font-size:0.76rem;color:var(--incense);">Hương Khí: ' + escapeHtml(incenseText) + '</div>' +
+                '<div style="font-family:var(--font-mono);font-size:0.74rem;color:var(--incense);">Hương Khí: ' + escapeHtml(incenseText) + '</div>' +
               '</div>' +
+              '<div class="p-wacts"><span class="p-wact">Chuyển MT</span><span class="p-wact">Vay Âm</span><span class="p-wact">Đốt Khí</span></div>' +
+              '<div class="p-tx"><span>Số dư khởi tạo</span><strong style="color:var(--gold);">+' + escapeHtml(origin.mt) + '</strong></div>' +
               '<div class="p-bubble"><strong>Tài sản sở hữu:</strong> ' + escapeHtml(origin.asset) + '</div>' +
-              '<div class="p-bubble"><strong>Hạn mức Ngân Hàng Âm Phủ:</strong> Thẩm Yếm Ly mở sẵn hạn mức vay 50.000.000 MT.</div>' +
             '</div>';
         } else if (currentPhoneApp === 'contract') {
           bodyHtml =
             '<div class="p-app-body">' +
-              '<div class="p-bubble">Chưa kích hoạt Ấn Ký Huyết Nguyệt. Luật Hạn Chế Năm 1 đang bảo hộ 100%.</div>' +
-              '<div class="p-bubble">Gợi ý: Thuê Bùi Khắc Minh (VIP 500.000 MT) hoặc ký Khế Ước Thân Xác để giảm 65% chi phí Minh Tệ.</div>' +
+              '<div class="p-sigil"><div class="p-sring">✦</div><div><div style="font-weight:700;color:#FAF6EE;">Ấn Ký Huyết Nguyệt</div><div style="font-size:0.68rem;color:var(--incense);">Luật Năm 1: Bảo hộ 100%</div></div></div>' +
+              '<div class="p-bubble"><strong>Đang hiệu lực:</strong> 0 Khế Ước · Chưa có ràng buộc thân xác.</div>' +
+              '<div class="p-bubble"><strong>Đề xuất mở màn:</strong> Thuê Bùi Khắc Minh (VIP 500.000 MT) hoặc dùng Khế Ước Thân Xác để giảm 65% chi phí Minh Tệ.</div>' +
             '</div>';
         } else if (currentPhoneApp === 'market') {
           bodyHtml =
             '<div class="p-app-body">' +
-              '<div class="p-bubble"><strong>Chìa Khóa Vạn Năng (Cấp B):</strong> 180.000 MT</div>' +
-              '<div class="p-bubble"><strong>Bùa Ẩn Khí Hắc Kim (Cấp A):</strong> 450.000 MT</div>' +
-              '<div class="p-bubble"><strong>Ống Hương Khí Thô (Hiếm):</strong> 5.000.000 MT</div>' +
+              '<div class="p-shop">' +
+                '<div class="p-item"><span class="p-itag">Cấp B · Cổ Vật</span><strong>Chìa Khóa Vạn Năng</strong><span class="p-iprice">180.000 MT</span><button type="button" class="p-ibuy" data-bid="Chìa Khóa Vạn Năng">Đặt giá</button></div>' +
+                '<div class="p-item"><span class="p-itag">Cấp A · Đạo Cụ</span><strong>Bùa Ẩn Khí Hắc Kim</strong><span class="p-iprice">450.000 MT</span><button type="button" class="p-ibuy" data-bid="Bùa Ẩn Khí Hắc Kim">Đặt giá</button></div>' +
+                '<div class="p-item"><span class="p-itag">Cấp S · Tin Mật</span><strong>Bản Đồ Tầng 13</strong><span class="p-iprice">300.000 MT</span><button type="button" class="p-ibuy" data-bid="Bản Đồ Tầng 13">Đặt giá</button></div>' +
+                '<div class="p-item"><span class="p-itag" style="color:var(--incense);">Hiếm · Năm 10</span><strong>Ống Hương Khí Thô</strong><span class="p-iprice">5.000.000 MT</span><button type="button" class="p-ibuy" data-bid="Ống Hương Khí Thô">Đặt giá</button></div>' +
+              '</div>' +
             '</div>';
         } else if (currentPhoneApp === 'instance') {
           bodyHtml =
             '<div class="p-app-body">' +
-              '<div class="p-bubble"><strong>Khách Sạn Tầng 13 (B–S):</strong> Thang máy tự sáng nút 13 cách bạn 600m.</div>' +
+              '<div class="p-radar"><div class="p-rring"></div><div class="p-rring2"></div><span class="p-rblip" style="top:28%;left:64%;"></span><span class="p-rblip" style="top:68%;left:34%;background:var(--gold);box-shadow:0 0 10px var(--gold);"></span></div>' +
+              '<div class="p-bubble"><strong>Khách Sạn Tầng 13 (B–S):</strong> Cách 600m · Thang máy tự sáng nút 13.<div class="p-pbar"><div class="p-pfill" style="width:15%;"></div></div><span class="p-cmeta">Cooldown tự kéo: 0 / 15 lượt</span></div>' +
               '<div class="p-bubble"><strong>Chuyến Tàu 00:44 (C–A):</strong> Mở sau 2 giờ 26 phút.</div>' +
-              '<div class="p-bubble"><strong>Cooldown tự kéo:</strong> 0 / 15 lượt.</div>' +
             '</div>';
         } else if (currentPhoneApp === 'map') {
+          var pin = MAP_PINS[selectedMapPinIdx];
+          var pinsHtml = MAP_PINS.map(function (p, i) {
+            return '<button type="button" class="p-pin" data-map-pin="' + i + '" style="left:' + p.left + ';top:' + p.top + ';">' +
+              '<span class="p-pdot ' + p.cls + '"></span>' +
+              '<span class="p-ptag">' + escapeHtml(p.tag) + '</span>' +
+            '</button>';
+          }).join('');
           bodyHtml =
-            '<div class="p-app-body">' +
-              '<div class="p-bubble"><strong>Đang đứng:</strong> Phố Cổ Chợ Đêm Vô Diện</div>' +
-              '<div class="p-bubble">• Sòng Bạc Huyết Dạ · 1,4 km<br>• Ngân Hàng Âm Phủ · 2,1 km<br>• Tháp Huyết Nguyệt &amp; Xưởng Đốt Tro · 3,8 km</div>' +
+            '<div class="p-gmap">' +
+              '<div class="p-gsearch"><span>⌕ Tìm địa bàn, Phó Bản…</span><span style="color:var(--gold);font-weight:700;">GPS</span></div>' +
+              '<svg class="p-groad" viewBox="0 0 300 320" preserveAspectRatio="none">' +
+                '<path d="M0 95 Q110 85 160 150 T300 220" stroke="#1E2538" stroke-width="10" fill="none"/>' +
+                '<path d="M70 0 L95 160 L60 320" stroke="#1B2233" stroke-width="7" fill="none"/>' +
+                '<path d="M225 0 L195 170 L250 320" stroke="#1B2233" stroke-width="6" fill="none"/>' +
+                '<path d="M90 164 Q150 135 212 108" stroke="#E2B04A" stroke-width="2.5" stroke-dasharray="5 4" fill="none"/>' +
+              '</svg>' +
+              pinsHtml +
+              '<div class="p-gsheet">' +
+                '<div class="p-ghandle"></div>' +
+                '<div style="font-size:0.8rem;font-weight:700;color:#FAF6EE;">' + escapeHtml(pin.name) + '</div>' +
+                '<div style="font-size:0.69rem;color:var(--gold);margin-top:2px;">' + escapeHtml(pin.dist) + '</div>' +
+                '<div style="font-size:0.68rem;color:var(--text-secondary);margin-top:3px;">' + escapeHtml(pin.info) + '</div>' +
+              '</div>' +
             '</div>';
         } else {
           bodyHtml =
             '<div class="p-app-body">' +
-              '<div class="p-bubble"><strong>Tỷ giá đốt sơ khai:</strong> 5.000.000 MT → 1 ống Hương Khí thô (Hứa Lạc Anh đang nghiên cứu).</div>' +
-              '<div class="p-bubble">Gõ <code>/tua sang Năm thứ 10</code> khi bạn muốn bước thẳng vào Kỷ Nguyên Hương Khí.</div>' +
+              '<div class="p-furnace">' +
+                '<div style="font-size:0.64rem;color:#79EFE0;letter-spacing:0.1em;">BUỒNG ĐỐT MA HỎA · NĂM 10</div>' +
+                '<div style="font-family:var(--font-serif);font-size:1.55rem;font-weight:700;color:var(--incense);margin:4px 0;">' + escapeHtml(incenseText) + ' Hương Khí</div>' +
+                '<div class="p-pbar"><div class="p-pfill p-pfill--teal" style="width:' + (currentOriginIdx === 2 ? '65%' : '22%') + ';"></div></div>' +
+                '<div style="font-size:0.68rem;color:var(--text-secondary);margin-top:6px;">Tỷ giá sơ khai: 5.000.000 MT → 1 ống thô</div>' +
+              '</div>' +
+              '<div class="p-bubble">Hứa Lạc Anh đang thử nghiệm nguyên mẫu tại Xưởng Đốt Tro Cũ. Gõ <code>/tua sang Năm thứ 10</code> để bước vào Kỷ Nguyên Hương Khí.</div>' +
             '</div>';
         }
 
@@ -2245,6 +2434,19 @@
 
         document.getElementById('phoneBackBtn').addEventListener('click', function () {
           openPhoneApp('home');
+        });
+
+        stage.querySelectorAll('[data-map-pin]').forEach(function (el) {
+          el.addEventListener('click', function () {
+            selectedMapPinIdx = Number(el.getAttribute('data-map-pin'));
+            renderPhoneApp();
+          });
+        });
+
+        stage.querySelectorAll('[data-bid]').forEach(function (el) {
+          el.addEventListener('click', function () {
+            showToast('Đã ghi nhận đặt giá cho ' + el.getAttribute('data-bid') + ' tại Chợ Đêm Vô Diện!');
+          });
         });
 
         var acceptBtn = document.getElementById('phoneAcceptBtn');
