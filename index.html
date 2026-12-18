@@ -1,0 +1,1556 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Huyết Nguyệt Minh Tệ — Đế Chế Âm Kim</title>
+  <meta name="description" content="Cẩm nang thế giới mở nhập vai Huyết Nguyệt Minh Tệ — Đế Chế Âm Kim (AnyPOV · Switch 2 chiều) kèm trình lập hồ sơ XML và bộ lệnh Chuyển Sinh." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-obsidian: #09090D;
+      --bg-surface: #111119;
+      --bg-elevated: #181823;
+      --bg-code: #0B0B11;
+      --text-primary: #F2EEE6;
+      --text-secondary: #B9B5C4;
+      --text-muted: #8E8A9C;
+      --crimson: #D92B42;
+      --crimson-soft: rgba(217, 43, 66, 0.14);
+      --crimson-border: rgba(217, 43, 66, 0.36);
+      --gold: #DFAA48;
+      --gold-soft: rgba(223, 170, 72, 0.14);
+      --gold-border: rgba(223, 170, 72, 0.36);
+      --incense: #2DD4BF;
+      --incense-soft: rgba(45, 212, 191, 0.13);
+      --incense-border: rgba(45, 212, 191, 0.36);
+      --border-subtle: rgba(242, 238, 230, 0.11);
+      --border-strong: rgba(242, 238, 230, 0.22);
+      --shadow-card: 0 16px 38px rgba(0, 0, 0, 0.5);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --ease: 200ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-obsidian);
+      color: var(--text-primary);
+      font-size: 16px;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font-sans);
+      line-height: 1.68;
+      color: var(--text-primary);
+      background:
+        radial-gradient(ellipse 68% 45% at 15% 0%, rgba(217, 43, 66, 0.13), transparent 60%),
+        radial-gradient(ellipse 55% 40% at 88% 4%, rgba(223, 170, 72, 0.09), transparent 55%),
+        radial-gradient(ellipse 60% 42% at 50% 100%, rgba(45, 212, 191, 0.07), transparent 60%),
+        linear-gradient(180deg, #09090D 0%, #0D0D15 55%, #08080C 100%);
+      overflow-x: hidden;
+    }
+
+    ::selection {
+      background: rgba(217, 43, 66, 0.32);
+      color: #FFFFFF;
+    }
+
+    a {
+      color: var(--gold);
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: 0.96rem;
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      padding: 48px 0 32px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 24px;
+      align-items: end;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--crimson);
+      margin-bottom: 10px;
+    }
+
+    .eyebrow-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--crimson);
+      box-shadow: 0 0 12px rgba(217, 43, 66, 0.85);
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-family: var(--font-serif);
+      font-size: clamp(2.15rem, 4.5vw, 3.35rem);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: 0.01em;
+      color: #FAF6EE;
+    }
+
+    .hero-sub {
+      margin: 0;
+      max-width: 720px;
+      color: var(--text-secondary);
+      font-size: 1rem;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-primary);
+    }
+
+    .pill--crimson {
+      border-color: var(--crimson-border);
+      background: var(--crimson-soft);
+      color: #FF8E9E;
+    }
+
+    .pill--gold {
+      border-color: var(--gold-border);
+      background: var(--gold-soft);
+      color: #F6D07C;
+    }
+
+    .pill--incense {
+      border-color: var(--incense-border);
+      background: var(--incense-soft);
+      color: #79EFE0;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: flex-end;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform var(--ease), background var(--ease), border-color var(--ease), box-shadow var(--ease);
+    }
+
+    .btn:hover {
+      border-color: var(--gold);
+      background: #202030;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn--primary {
+      background: linear-gradient(135deg, #B91C32 0%, #DFAA48 100%);
+      border-color: rgba(246, 208, 124, 0.45);
+      color: #0D0B0E;
+      box-shadow: 0 8px 24px rgba(217, 43, 66, 0.25);
+    }
+
+    .btn--primary:hover {
+      filter: brightness(1.06);
+      border-color: #FAF6EE;
+    }
+
+    .btn--gold {
+      background: var(--gold-soft);
+      border-color: var(--gold-border);
+      color: #F6D07C;
+    }
+
+    .btn--gold:hover {
+      background: rgba(223, 170, 72, 0.24);
+    }
+
+    .btn--incense {
+      background: var(--incense-soft);
+      border-color: var(--incense-border);
+      color: #79EFE0;
+    }
+
+    .btn--incense:hover {
+      background: rgba(45, 212, 191, 0.22);
+    }
+
+    .btn--sm {
+      min-height: 38px;
+      padding: 7px 13px;
+      font-size: 0.85rem;
+    }
+
+    /* Sticky Tabs */
+    .nav-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(9, 9, 13, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .tablist {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 10px 0;
+      scrollbar-width: none;
+    }
+
+    .tablist::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 8px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background var(--ease), color var(--ease), border-color var(--ease);
+    }
+
+    .tab-btn:hover {
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .tab-btn[aria-selected="true"] {
+      color: #FAF6EE;
+      background: linear-gradient(180deg, rgba(217, 43, 66, 0.22) 0%, rgba(223, 170, 72, 0.14) 100%);
+      border-color: var(--gold-border);
+    }
+
+    .tab-btn svg {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+    }
+
+    /* Main Panels */
+    main {
+      padding: 32px 0 64px;
+    }
+
+    .panel {
+      display: none;
+      animation: fadeUp 240ms var(--ease);
+    }
+
+    .panel.is-active {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-head {
+      margin: 0 0 20px;
+    }
+
+    .section-head h2 {
+      margin: 0 0 6px;
+      font-family: var(--font-serif);
+      font-size: clamp(1.65rem, 3vw, 2.25rem);
+      font-weight: 700;
+      color: #FAF6EE;
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--text-secondary);
+      max-width: 780px;
+    }
+
+    .divider {
+      height: 1px;
+      background: var(--border-subtle);
+      margin: 34px 0;
+    }
+
+    /* Cards & Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card--crimson {
+      border-top: 3px solid var(--crimson);
+    }
+
+    .card--gold {
+      border-top: 3px solid var(--gold);
+    }
+
+    .card--incense {
+      border-top: 3px solid var(--incense);
+      background: linear-gradient(180deg, rgba(45, 212, 191, 0.06) 0%, var(--bg-surface) 38%);
+    }
+
+    .card-kicker {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .card-kicker--crimson { color: #FF7B8E; }
+    .card-kicker--incense { color: var(--incense); }
+
+    .card h3 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.42rem;
+      font-weight: 700;
+      color: #FAF6EE;
+      line-height: 1.2;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+    }
+
+    .meta-list {
+      margin: 4px 0 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    .meta-list strong {
+      color: var(--text-primary);
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      box-shadow: var(--shadow-card);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 13px 15px;
+      border-bottom: 1px solid var(--border-subtle);
+      vertical-align: top;
+    }
+
+    th {
+      background: rgba(255, 255, 255, 0.03);
+      color: #F6D07C;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    td strong {
+      color: #FAF6EE;
+    }
+
+    /* Filter Bar */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .chip {
+      min-height: 40px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: background var(--ease), border-color var(--ease), color var(--ease);
+    }
+
+    .chip:hover {
+      border-color: var(--gold-border);
+      color: var(--text-primary);
+    }
+
+    .chip[aria-pressed="true"] {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+      color: #FAF6EE;
+    }
+
+    /* Character Card */
+    .char-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .char-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .mini-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-secondary);
+    }
+
+    .mini-tag--sss { border-color: var(--crimson-border); background: var(--crimson-soft); color: #FF8E9E; }
+    .mini-tag--ss { border-color: var(--gold-border); background: var(--gold-soft); color: #F6D07C; }
+    .mini-tag--s { border-color: var(--incense-border); background: var(--incense-soft); color: #79EFE0; }
+
+    /* Form & XML Builder */
+    .builder-layout {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .form-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .origin-picker {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .origin-btn {
+      text-align: left;
+      padding: 12px;
+      min-height: 44px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: border-color var(--ease), background var(--ease);
+    }
+
+    .origin-btn strong {
+      font-size: 0.88rem;
+      color: #FAF6EE;
+    }
+
+    .origin-btn span {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    .origin-btn[aria-pressed="true"] {
+      border-color: var(--gold);
+      background: linear-gradient(180deg, rgba(223, 170, 72, 0.16) 0%, rgba(217, 43, 66, 0.08) 100%);
+    }
+
+    .field-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .field--full {
+      grid-column: 1 / -1;
+    }
+
+    .field label {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .field small {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-code);
+      color: var(--text-primary);
+      transition: border-color var(--ease);
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--gold);
+    }
+
+    .field textarea {
+      min-height: 76px;
+      resize: vertical;
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .xml-box {
+      position: sticky;
+      top: 78px;
+      background: var(--bg-surface);
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .code-pre {
+      margin: 12px 0 16px;
+      padding: 14px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-code);
+      border: 1px solid var(--border-subtle);
+      color: #E7E3D9;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      line-height: 1.58;
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-height: 440px;
+      overflow-y: auto;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Scene & Chuyen Sinh Blocks */
+    .scene-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .scene-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .scene-body {
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+      white-space: pre-line;
+    }
+
+    /* Callout */
+    .callout {
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--incense-border);
+      background: var(--incense-soft);
+      color: var(--text-primary);
+      font-size: 0.93rem;
+    }
+
+    .callout strong {
+      color: #8CF5E8;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 100;
+      padding: 12px 18px;
+      border-radius: var(--radius-sm);
+      background: #14141F;
+      border: 1px solid var(--gold);
+      color: #FAF6EE;
+      font-size: 0.9rem;
+      font-weight: 600;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity var(--ease), transform var(--ease);
+    }
+
+    .toast.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 26px 0 42px;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid,
+      .builder-layout {
+        grid-template-columns: 1fr;
+      }
+      .hero-cta {
+        align-items: flex-start;
+      }
+      .grid-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .xml-box {
+        position: static;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .grid-2,
+      .grid-3,
+      .field-grid,
+      .origin-picker {
+        grid-template-columns: 1fr;
+      }
+      .hero {
+        padding: 34px 0 24px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          Vĩnh Dạ Thành · Tháng 6 Năm Thứ 1 Sau Huyết Nguyệt
+        </div>
+        <h1>Huyết Nguyệt Minh Tệ — Đế Chế Âm Kim</h1>
+        <p class="hero-sub">
+          Thế giới mở đô thị huyền bí nơi súng đạn vô hiệu trước Quỷ Dị và <strong>Minh Tệ</strong> là quyền lực tối thượng.
+          Tận dụng Quy Tắc Hạn Chế Năm Thứ 1 để vung tiền làm bá chủ, ký Khế Ước Quỷ Dị, chinh phục Phó Bản và đón đầu kỷ nguyên <strong>Hương Khí</strong> của Năm thứ 10.
+        </p>
+        <div class="hero-badges">
+          <span class="pill pill--crimson">Huyết Nguyệt · Năm 1 Minh Tệ</span>
+          <span class="pill pill--gold">AnyPOV · Tuổi Trưởng Thành Mở</span>
+          <span class="pill pill--gold">8 Nhân Vật Nam &amp; Nữ · Switch 2 Chiều</span>
+          <span class="pill pill--incense">Lộ Trình Năm 10 · Máy Đốt Hương Khí</span>
+        </div>
+      </div>
+      <div class="hero-cta">
+        <button type="button" class="btn btn--primary" id="jumpToBuilderBtn">
+          Lập Hồ Sơ XML Ngay
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav-wrap" aria-label="Điều hướng cẩm nang">
+    <div class="container">
+      <div class="tablist" role="tablist">
+        <button type="button" class="tab-btn" role="tab" id="tab-world" aria-controls="panel-world" aria-selected="true" data-tab="world">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18"/></svg>
+          Thế Giới &amp; Luật
+        </button>
+        <button type="button" class="tab-btn" role="tab" id="tab-map" aria-controls="panel-map" aria-selected="false" data-tab="map">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>
+          Bản Đồ &amp; Phó Bản
+        </button>
+        <button type="button" class="tab-btn" role="tab" id="tab-chars" aria-controls="panel-chars" aria-selected="false" data-tab="chars">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          8 Nhân Vật
+        </button>
+        <button type="button" class="tab-btn" role="tab" id="tab-builder" aria-controls="panel-builder" aria-selected="false" data-tab="builder">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          Lập Hồ Sơ XML
+        </button>
+        <button type="button" class="tab-btn" role="tab" id="tab-guide" aria-controls="panel-guide" aria-selected="false" data-tab="guide">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          Mở Màn &amp; Lệnh
+        </button>
+        <button type="button" class="tab-btn" role="tab" id="tab-migrate" aria-controls="panel-migrate" aria-selected="false" data-tab="migrate">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+          Chuyển Sinh
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- TAB 1: WORLD & RULES -->
+    <section class="panel is-active" id="panel-world" role="tabpanel" aria-labelledby="tab-world">
+      <div class="section-head">
+        <h2>Luật Sắt Của Đêm Huyết Nguyệt</h2>
+        <p>Sáu tháng kể từ khi Mặt Trăng Đỏ xuất hiện trên bầu trời Vĩnh Dạ Thành, trật tự cũ đã sụp đổ hoàn toàn. Hiểu đúng luật chơi là cách duy nhất để bước từ con mồi lên ngôi bá chủ.</p>
+      </div>
+
+      <div class="grid-3">
+        <article class="card card--crimson">
+          <span class="card-kicker card-kicker--crimson">Quy Tắc Sinh Tồn</span>
+          <h3>Súng Đạn Vô Hiệu &amp; Luật Năm Thứ 1</h3>
+          <p>Mọi loại đạn chì, bom mìn hiện đại đều xuyên qua Quỷ Dị vô tác dụng. Thế nhưng trong trọn vẹn <strong>12 tháng đầu</strong>, Quỷ Dị bị khóa bởi Quy Tắc Hạn Chế: không được giết người ngoài đời thực nếu bạn trả đủ <strong>Minh Tệ</strong> và không phá vỡ giao dịch.</p>
+        </article>
+
+        <article class="card card--gold">
+          <span class="card-kicker">Kinh Tế Quyền Lực</span>
+          <h3>Ai Nhiều Minh Tệ Là Vua</h3>
+          <p>Tiền mặt nhân loại mất giá, còn <strong>Minh Tệ</strong> và <strong>Hắc Phiếu</strong> (100.000 – 1.000.000 MT) mua được mọi thứ: mua mạng trước ác quỷ, thuê Quỷ Chấp Luật làm cận vệ, mua đứt phòng VIP Phó Bản, thậm chí ném núi tiền ra giá với cả Ma Vương.</p>
+        </article>
+
+        <article class="card card--incense">
+          <span class="card-kicker card-kicker--incense">Tương Lai Năm Thứ 10</span>
+          <h3>Máy Đốt Minh Tệ &amp; Hương Khí</h3>
+          <p>Sau Năm thứ 1, luật hạn chế sẽ dần nới lỏng. Tới <strong>Năm thứ 10</strong>, <strong>Máy Đốt Minh Tệ</strong> sẽ đốt hàng vạn tờ tiền âm phủ để nhả ra <strong>Hương Khí</strong> màu xanh ma hỏa — đồng tiền tối cao mới giúp Quỷ Dị đột phá và thanh tẩy phản phệ khế ước.</p>
+        </article>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="section-head">
+        <h2>Bảng Cấp Bậc Quỷ Dị, Giá Minh Tệ &amp; Khế Ước Sức Mạnh</h2>
+        <p>Ký Khế Ước Quỷ Dị khắc một Ấn Ký Huyết Nguyệt lên cơ thể bạn để mượn sức mạnh siêu nhiên. Có thể trả bằng Minh Tệ thuần, giảm 50%–80% bằng Khế Ước Thân Xác, hoặc đập núi tiền đảo ngược điều khoản để áp chế ngược chính Quỷ Dị.</p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Cấp Bậc</th>
+              <th>Danh Xưng</th>
+              <th>Mua Mạng / Qua Cửa (Năm 1)</th>
+              <th>Thuê Bảo Vệ / Sai Khiến</th>
+              <th>Cái Giá Ký Khế Ước Sức Mạnh</th>
+            </tr>
+          </thead>
+          <tbody id="rankTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 2: MAP & INSTANCES -->
+    <section class="panel" id="panel-map" role="tabpanel" aria-labelledby="tab-map">
+      <div class="section-head">
+        <h2>Sáu Khu Vực Mở Của Vĩnh Dạ Thành</h2>
+        <p>Siêu đô thị nơi phố cổ đèn lồng Á Đông giao thoa trực tiếp cùng những tòa tháp kính tài phiệt và cung điện Gothic phủ ánh trăng đỏ.</p>
+      </div>
+      <div class="grid-3" id="zonesGrid"></div>
+
+      <div class="divider"></div>
+
+      <div class="section-head">
+        <h2>Bốn Phó Bản Sinh Tử Trọng Tâm</h2>
+        <p>Phó Bản có thể bất ngờ tự kéo bạn vào (tần suất hiếm để giữ nhịp thế giới mở), hoặc bạn có thể vô tình đi lạc / chủ động tiến vào ngoài đời thực để săn núi Minh Tệ và Hương Khí.</p>
+      </div>
+      <div class="grid-2" id="instancesGrid"></div>
+    </section>
+
+    <!-- TAB 3: CHARACTERS -->
+    <section class="panel" id="panel-chars" role="tabpanel" aria-labelledby="tab-chars">
+      <div class="section-head">
+        <h2>Tám Nhân Vật Trọng Tâm (Nam &amp; Nữ · Switch 2 Chiều)</h2>
+        <p>Từ Ma Vương nắm mạch nguồn Minh Tệ, Quỷ Vương Ngân Hàng &amp; Chợ Đêm cho đến Chủ Phó Bản và giới Tài Phiệt Nhân Loại — mỗi người đều có bản tính, khung giá và cách lật kèo riêng.</p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="Lọc nhân vật">
+        <button type="button" class="chip" aria-pressed="true" data-filter="all">Tất cả (8)</button>
+        <button type="button" class="chip" aria-pressed="false" data-filter="king">Ma Vương &amp; Quỷ Vương (4)</button>
+        <button type="button" class="chip" aria-pressed="false" data-filter="general">Quỷ Tướng Cấp S (2)</button>
+        <button type="button" class="chip" aria-pressed="false" data-filter="human">Nhân Loại (2)</button>
+        <button type="button" class="chip" aria-pressed="false" data-filter="Nam">Nam (4)</button>
+        <button type="button" class="chip" aria-pressed="false" data-filter="Nữ">Nữ (4)</button>
+      </div>
+
+      <div class="grid-2" id="charsGrid"></div>
+    </section>
+
+    <!-- TAB 4: XML BUILDER -->
+    <section class="panel" id="panel-builder" role="tabpanel" aria-labelledby="tab-builder">
+      <div class="section-head">
+        <h2>Lập Hồ Sơ Nhân Vật &amp; Xuất Khối XML</h2>
+        <p>Chọn nhanh 1 trong 3 xuất thân tài chính (hoặc bấm hồ sơ mẫu có sẵn), điền thông tin của bạn rồi sao chép khối XML gửi trực tiếp vào phòng chat để bắt đầu ngay.</p>
+      </div>
+
+      <div class="builder-layout">
+        <div class="form-card">
+          <div class="card-kicker" style="margin-bottom:8px;">Bước 1 · Chọn Xuất Thân Tài Chính</div>
+          <div class="origin-picker" role="group" aria-label="Chọn xuất thân tài chính">
+            <button type="button" class="origin-btn" aria-pressed="true" data-origin="0">
+              <strong>Tay Trắng Lách Luật</strong>
+              <span>5.000 MT · Mắt nhìn kẽ hở quy tắc</span>
+            </button>
+            <button type="button" class="origin-btn" aria-pressed="false" data-origin="1">
+              <strong>Tiểu Tài Phiệt Âm Tệ</strong>
+              <span>500.000 MT · Cổ phần Xưởng Vàng Mã</span>
+            </button>
+            <button type="button" class="origin-btn" aria-pressed="false" data-origin="2">
+              <strong>Giữ Bản Thiết Kế Lò Đốt</strong>
+              <span>50.000 MT · 1 tia Hương Khí sơ khai</span>
+            </button>
+          </div>
+
+          <div class="card-kicker" style="margin-bottom:8px;">Hoặc Điền Nhanh Từ 3 Hồ Sơ Mẫu</div>
+          <div class="preset-row">
+            <button type="button" class="btn btn--sm" data-preset="0">Mẫu 1: Lâm Túc (Tay Trắng)</button>
+            <button type="button" class="btn btn--sm" data-preset="1">Mẫu 2: Tần Dạ (Tài Phiệt)</button>
+            <button type="button" class="btn btn--sm" data-preset="2">Mẫu 3: Hạ Thần (Lò Đốt)</button>
+          </div>
+
+          <div class="field-grid">
+            <div class="field">
+              <label for="f-name">Tên nhân vật</label>
+              <input id="f-name" type="text" placeholder="vd: Lâm Túc, Tần Dạ..." value="Tần Dạ" />
+            </div>
+            <div class="field">
+              <label for="f-gender">Giới tính (AnyPOV)</label>
+              <select id="f-gender">
+                <option value="Tự do (AnyPOV)">Tự do (AnyPOV)</option>
+                <option value="Nam">Nam</option>
+                <option value="Nữ">Nữ</option>
+                <option value="Phi nhị nguyên">Phi nhị nguyên</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="f-age">Độ tuổi trưởng thành (tùy chọn)</label>
+              <input id="f-age" type="text" placeholder="Để trống = để mở (trưởng thành)" value="" />
+              <small>Mặc định luôn để mở (trưởng thành) — chỉ nhập nếu bạn muốn cố định.</small>
+            </div>
+            <div class="field">
+              <label for="f-pronouns">Cách xưng hô</label>
+              <input id="f-pronouns" type="text" placeholder="vd: tôi - ngài / anh / cô" value="tôi - ngài / anh / cô" />
+            </div>
+            <div class="field field--full">
+              <label for="f-look">Ngoại hình &amp; Khí chất</label>
+              <textarea id="f-look" placeholder="Mô tả ngoại hình, trang phục, dấu ấn riêng...">Áo sơ mi lụa tối màu khoác măng tô dài, ánh mắt sắc lạnh, phong thái tự tin khi bước giữa Chợ Đêm Vô Diện.</textarea>
+            </div>
+            <div class="field field--full">
+              <label for="f-traits">Tính cách &amp; Phong cách giao dịch</label>
+              <textarea id="f-traits" placeholder="Cách bạn ứng xử, tiêu tiền, lách luật...">Bình tĩnh, thực dụng, giỏi đọc vị kẽ hở quy tắc và sẵn sàng vung Hắc Phiếu để lật ngược bàn cờ.</textarea>
+            </div>
+            <div class="field">
+              <label for="f-switch">Gu tương tác Switch 2 chiều</label>
+              <select id="f-switch">
+                <option value="Linh hoạt Switch 2 chiều (thích vừa bị áp chế vừa dùng Minh Tệ/Khế ước lật kèo)">Linh hoạt Switch 2 chiều</option>
+                <option value="Ưu tiên cầm trịch (dùng núi Minh Tệ &amp; Khế ước ép Ma Vương/Quỷ Vương cúi đầu)">Ưu tiên cầm trịch (Bá chủ)</option>
+                <option value="Ưu tiên bị áp chế trước rồi mới tìm cách lật kèo bằng tiền &amp; mưu trí">Bị áp chế trước, lật kèo sau</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="f-target">Thế lực / Nhân vật muốn nhắm tới đầu tiên</label>
+              <input id="f-target" type="text" placeholder="vd: Tạ Vô Khuyết, Lục Tích Dao, Mặc Huyền Dạ..." value="Tạ Vô Khuyết, Lục Tích Dao và Thẩm Yếm Ly" />
+            </div>
+            <div class="field field--full">
+              <label for="f-secret">Bí mật riêng (được bảo vệ kín, nhân vật khác không tự biết)</label>
+              <textarea id="f-secret" placeholder="Bí mật quá khứ, tài sản giấu kín hoặc mục tiêu thật sự của bạn...">Bạn đang giữ một manh mối quan trọng về nguồn phát hành Minh Tệ và không để bất kỳ thế lực nào biết thực lực tài chính thật của mình.</textarea>
+            </div>
+          </div>
+        </div>
+
+        <aside class="xml-box" aria-label="Khối XML hồ sơ nhân vật">
+          <div class="card-kicker">Khối XML Hồ Sơ Chuẩn</div>
+          <h3 style="margin:4px 0 6px;font-family:var(--font-serif);font-size:1.5rem;">Xem trước &amp; Sao chép</h3>
+          <p style="margin:0;color:var(--text-secondary);font-size:0.88rem;">Mọi thay đổi bên trái sẽ tự động cập nhật vào khối XML bên dưới. Gửi kèm chữ <strong>Bắt đầu</strong> để vào cảnh mở màn ngay.</p>
+          <pre class="code-pre" id="xmlPreview"></pre>
+          <div class="btn-row">
+            <button type="button" class="btn btn--primary" id="copyXmlStartBtn">Sao chép XML + Bắt đầu</button>
+            <button type="button" class="btn btn--gold" id="copyXmlOnlyBtn">Chỉ sao chép XML</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TAB 5: OPENING SCENES & COMMANDS -->
+    <section class="panel" id="panel-guide" role="tabpanel" aria-labelledby="tab-guide">
+      <div class="section-head">
+        <h2>Ba Cảnh Mở Màn Tham Khảo</h2>
+        <p>Mặc định câu chuyện mở màn tại <strong>Phố Cổ Chợ Đêm Vô Diện</strong>. Bạn cũng có thể sao chép một trong ba cảnh dưới đây dán kèm hồ sơ để bước thẳng vào khu vực mình thích.</p>
+      </div>
+
+      <div id="scenesContainer"></div>
+
+      <div class="divider"></div>
+
+      <div class="section-head">
+        <h2>Bảng Lệnh Tiện Ích Khi Nhập Vai</h2>
+        <p>Chế độ thân mật 18+ được bật mặc định ở mức đậm nét (trực diện, không cắt cảnh, Switch 2 chiều). Bạn có thể điều chỉnh nhịp độ bất cứ lúc nào bằng các lệnh ngắn:</p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Mục Đích</th>
+              <th>Cú Pháp Lệnh</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Điều chỉnh chế độ Thân Mật</strong></td>
+              <td><code>/nsfw đậm</code> (mặc định — trực diện, không cắt cảnh) · <code>/nsfw nhẹ</code> (gợi cảm, dừng trước thao tác trực diện) · <code>/nsfw tắt</code> (dừng ngay lập tức)</td>
+            </tr>
+            <tr>
+              <td><strong>Đổi sắc thái không khí</strong></td>
+              <td><code>/mood quy-tắc</code> · <code>/mood âm-u</code> · <code>/mood giao-dịch</code> · <code>/mood bá-chủ</code> · <code>/mood vỡ-đê</code></td>
+            </tr>
+            <tr>
+              <td><strong>Chọn độ dài mỗi lượt</strong></td>
+              <td><code>/length 1</code> (gọn nhanh) · <code>/length 2</code> (vừa vặn — mặc định) · <code>/length 3</code> (dài, giàu chi tiết)</td>
+            </tr>
+            <tr>
+              <td><strong>Tua thời gian / chuyển địa điểm / chuyển năm</strong></td>
+              <td><code>/tua [thời gian hoặc nơi]</code> (vd: <code>/tua 23:30 tại Sòng Bạc Huyết Dạ</code> hoặc <code>/tua sang Năm thứ 10 — Kỷ nguyên Hương Khí</code>)</td>
+            </tr>
+            <tr>
+              <td><strong>Chủ động vào Phó Bản</strong></td>
+              <td><code>/pho-ban</code> (ngẫu nhiên) hoặc <code>/pho-ban Khách Sạn Tầng 13</code></td>
+            </tr>
+            <tr>
+              <td><strong>Tóm tắt &amp; Nhắn riêng ngoài truyện</strong></td>
+              <td><code>/recap</code> · hoặc bọc trong ngoặc tròn <code>(OOC: ghi chú của bạn)</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 6: CHUYEN SINH -->
+    <section class="panel" id="panel-migrate" role="tabpanel" aria-labelledby="tab-migrate">
+      <div class="section-head">
+        <h2>Chuyển Sinh Sang Phòng Chat Mới</h2>
+        <p>Khi câu chuyện đã kéo dài nhiều chục lượt và bạn muốn mở phòng chat mới mượt mà hơn mà không mất số dư Minh Tệ, Hương Khí, Khế Ước hay quan hệ với 8 nhân vật, hãy dùng 2 bước dưới đây.</p>
+      </div>
+
+      <div class="callout" style="margin-bottom:20px;">
+        <strong>Quy trình 2 bước:</strong> (1) Sao chép <strong>Phần 1</strong> dán vào cuối phòng chat cũ để nhận bản Hồ Sơ Chuyển Sinh 9 mục → (2) Kiểm tra/chỉnh sửa nếu cần, rồi sao chép <strong>Phần 2</strong> dán bản tổng kết vào giữa và gửi vào phòng chat mới.
+      </div>
+
+      <div class="grid-2">
+        <div class="scene-box">
+          <div class="scene-head">
+            <div>
+              <span class="card-kicker card-kicker--crimson">Bước 1 · Phòng Chat Cũ</span>
+              <h3 style="margin:4px 0 0;font-family:var(--font-serif);font-size:1.4rem;">Xuất Hồ Sơ Chuyển Sinh (9 Mục)</h3>
+            </div>
+            <button type="button" class="btn btn--gold btn--sm" id="copyMigrate1Btn">Sao chép Phần 1</button>
+          </div>
+          <pre class="code-pre" id="migratePart1"></pre>
+        </div>
+
+        <div class="scene-box">
+          <div class="scene-head">
+            <div>
+              <span class="card-kicker card-kicker--incense">Bước 2 · Phòng Chat Mới</span>
+              <h3 style="margin:4px 0 0;font-family:var(--font-serif);font-size:1.4rem;">Nạp Hồ Sơ &amp; Chơi Tiếp</h3>
+            </div>
+            <button type="button" class="btn btn--incense btn--sm" id="copyMigrate2Btn">Sao chép Phần 2</button>
+          </div>
+          <pre class="code-pre" id="migratePart2"></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <strong>Huyết Nguyệt Minh Tệ — Đế Chế Âm Kim</strong> · Cẩm nang thế giới mở dành cho người chơi (AnyPOV · Tuổi trưởng thành mở · Switch 2 chiều).
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var RANKS = [
+        { rank: 'Cấp E', title: 'Du Hồn', bribe: '200 – 500 MT', hire: '1.000 MT / ngày', contract: '5.000 MT (Nhìn xuyên sương âm, đánh hơi Minh Tệ)' },
+        { rank: 'Cấp D', title: 'Oán Linh', bribe: '1.000 – 3.000 MT', hire: '5.000 MT / ngày', contract: '20.000 MT hoặc 3 ngày phục tùng (Lưỡi dao âm khí, thể lực tăng mạnh)' },
+        { rank: 'Cấp C', title: 'Ác Quỷ', bribe: '5.000 – 15.000 MT', hire: '15.000 MT / ngày', contract: '80.000 MT hoặc 1 đêm Khế Ước Thân Xác / 1 mảnh ký ức (Ẩn thân bóng tối, phá khóa)' },
+        { rank: 'Cấp B', title: 'Quỷ Chấp Luật', bribe: '30.000 – 80.000 MT', hire: '50.000 MT / ngày', contract: '250.000 MT hoặc Khế Ước Thân Xác định kỳ (Áp chế Cấp C↓, tạo kết giới tạm)' },
+        { rank: 'Cấp A', title: 'Quỷ Tướng Sơ Giai', bribe: '150.000 – 300.000 MT', hire: '200.000 MT / ngày', contract: '800.000 MT + Giao kèo Máu & Thân Xác (Sức phá hủy ngang tiểu đội)' },
+        { rank: 'Cấp S', title: 'Quỷ Tướng / Chủ Phó Bản', bribe: '500.000 – 1.500.000 MT', hire: '1.000.000 MT / nhiệm vụ', contract: '3.000.000 MT hoặc Khế Ước Thân Xác sâu + Chia lợi ích Phó Bản' },
+        { rank: 'Cấp SS', title: 'Quỷ Vương', bribe: '5.000.000 – 15.000.000 MT', hire: 'Chỉ hợp tác / ra giá lớn', contract: '20.000.000 MT + Ấn Ký Thân Xác hoặc Cổ phần Địa bàn / Hương Khí' },
+        { rank: 'Cấp SSS', title: 'Ma Vương', bribe: 'Phí gặp mặt từ 10.000.000 MT', hire: 'Chỉ cúi đầu trước núi Minh Tệ áp đảo, Hương Khí hoặc ván cược Quyền Sở Hữu', contract: '50.000.000 – 200.000.000 MT + Khế Ước Thân Xác Tối Cao / Hương Khí' }
+      ];
+
+      var ZONES = [
+        { tag: 'Khu Á Đông Huyền Bí', tone: 'gold', name: 'Phố Cổ Chợ Đêm Vô Diện', owner: 'Quỷ Vương Tạ Vô Khuyết & Kiều Mạn Như', desc: 'Dãy phố đèn lồng giấy đỏ ngập mùi trầm hương, vàng mã và khói tẩu thuốc. Trung tâm giao dịch cổ vật, mua tin Phó Bản và đổi Hắc Phiếu.' },
+        { tag: 'Khu Đô Thị Tài Phiệt', tone: 'gold', name: 'Đại Lộ Tài Phiệt & Ngân Hàng Âm Phủ', owner: 'Quỷ Vương Thẩm Yếm Ly & Cố Hoài An', desc: 'Những tòa tháp kính đen phản chiếu Huyết Nguyệt — trung tâm cho vay Minh Tệ lãi cắt cổ và đấu đá giữa các đại tài phiệt.' },
+        { tag: 'Khu Gothic Xa Hoa', tone: 'crimson', name: 'Sòng Bạc Vạn Quỷ "Huyết Dạ"', owner: 'Ma Vương Lục Tích Dao', desc: 'Cung điện đá đen nạm vàng với đèn chùm pha lê đỏ — nơi cho phép cược từ núi Minh Tệ, địa bàn cho tới thân xác và quyền sở hữu nhau.' },
+        { tag: 'Khu Dân Cư Sót Lại', tone: 'gold', name: 'Vùng Trắng Nhân Loại', owner: 'Cư dân nhân loại', desc: 'Khu chung cư cũ và bệnh viện dã chiến nơi dân thường chật vật kiếm từng tờ Minh Tệ đóng phí bình an qua đêm — nơi tốt để tuyển thuộc hạ.' },
+        { tag: 'Vùng Ranh Giới Chồng Lấn', tone: 'crimson', name: 'Vành Đai Phó Bản Lưu Động', owner: 'Không gian Quỷ Dị rò rỉ', desc: 'Ga tàu điện cũ, khách sạn hoang và nhà hát bỏ trống nơi cánh cửa Phó Bản mở trực tiếp ra đời thực cho người đi lạc hoặc chủ động săn tiền.' },
+        { tag: 'Cấm Địa & Kỷ Nguyên Mới', tone: 'incense', name: 'Tháp Huyết Nguyệt & Xưởng Đốt Tro Cũ', owner: 'Ma Vương Mặc Huyền Dạ & Hứa Lạc Anh', desc: 'Ngọn tháp hắc diện thạch kiểm soát mạch nguồn Minh Tệ; dưới chân tháp là xưởng đốt tro phủ khói xanh ma hỏa — khởi nguồn của Hương Khí Năm thứ 10.' }
+      ];
+
+      var INSTANCES = [
+        { rank: 'Cấp B – S', tone: 'crimson', name: 'Khách Sạn Tầng 13', entry: 'Đi lạc qua thang máy tự sáng nút 13 sau 23:00 hoặc tự kéo.', rule: 'Trả 5.000 MT/đêm trước 00:00; cấm mở cửa cho người không đeo bảng tên vàng; cấm nhìn gương phòng tắm sau 02:00.', cheat: 'Chi 500.000 MT mua Phòng Tổng Thống để Chủ Phó Bản Bùi Khắc Minh làm quản gia bảo vệ suốt đêm.', reward: '80.000 – 400.000 MT + Chìa khóa Vạn Năng.' },
+        { rank: 'Cấp C – A', tone: 'gold', name: 'Chuyến Tàu Điện Ngầm 00:44', entry: 'Sân ga vắng lúc 00:44 hoặc tự kéo khi đi đêm.', rule: 'Mua đúng vé 2.000 MT (đưa thiếu bị Soát Vé Không Đầu cắt cổ); tránh ghế có vệt nước đỏ; xuống đúng ga thứ 4.', cheat: 'Dùng Hắc Phiếu mua đứt khoang VIP của lái tàu để miễn soát vé.', reward: '50.000 – 250.000 MT + Vé Miễn Phí Chợ Đêm.' },
+        { rank: 'Cấp A – SS', tone: 'crimson', name: 'Phòng Đấu Giá Hồn Cốt', entry: 'Cánh cửa nhà hát nhung đỏ không biển hiệu.', rule: 'Khách vào cửa buộc phải ra giá ít nhất 1 món; không đủ Minh Tệ thanh toán buộc phải trả bằng Khế Ước Thân Xác.', cheat: 'Vung hàng triệu MT ép đối thủ phá sản trên sàn đấu giá để thu phục họ.', reward: 'Cổ vật Cấp S, Khế Ước Quỷ Tướng hoặc lợi nhuận hàng triệu MT.' },
+        { rank: 'Cấp S – SSS', tone: 'incense', name: 'Lò Đốt Tiền Đổ Nát (Bóng Dáng Năm 10)', entry: 'Phó bản hiếm rò rỉ từ tương lai gần Xưởng Đốt Tro Cũ.', rule: 'Liên tục ném Minh Tệ vào lò đúng nhịp để giữ ngọn lửa xanh ma hỏa không tắt; lửa hóa đỏ sẽ bị Công Nhân Đốt Lò tấn công.', cheat: 'Đốt lượng lớn Hắc Phiếu để ép lò nhả Hương Khí tinh thuần cực sớm.', reward: 'Ống Hương Khí Tinh Thuần (5–15 triệu MT) + Mảnh bản vẽ Máy Đốt Minh Tệ.' }
+      ];
+
+      var CHARACTERS = [
+        { name: 'Mặc Huyền Dạ', gender: 'Nam', group: 'king', rank: 'Ma Vương · SSS', badge: 'sss', domain: 'Tháp Huyết Nguyệt', look: 'Cao 1m90, tóc đen dài buộc dây xích bạc, đồng tử đỏ sẫm như nhật thực, áo khoác đen viền chỉ vàng âm kim, mùi tro trầm và sắt máu.', vibe: 'Lạnh lùng, cao ngạo, tôn trọng tuyệt đối quy tắc ngang giá. Cực kỳ hứng thú với kẻ dám ném núi Minh Tệ hoặc Hương Khí ra giá mua ngược lại mình.', deal: 'Phí đàm phán 10.000.000 MT+ · Switch 2 chiều: áp chế bằng xích ấn ký hoặc chịu khuất phục khi gặp đối thủ ngang tầm.' },
+        { name: 'Lục Tích Dao', gender: 'Nữ', group: 'king', rank: 'Ma Vương · SSS', badge: 'sss', domain: 'Sòng Bạc Vạn Quỷ "Huyết Dạ"', look: 'Cao 1m74, tóc đỏ rượu uốn lơi, nốt ruồi lệ dưới mắt trái, sườn xám nhung đen xẻ cao, mùi rượu vang đỏ và khói thuốc ngọt gắt.', vibe: 'Lả lơi, sắc bén, sòng phẳng tuyệt đối trên bàn cược: thắng lấy tất cả, thua sẵn sàng trả đủ kể cả thân xác mình.', deal: 'Ván cược từ 5.000.000 MT hoặc cược 1 đêm Khế Ước Thân Xác · Switch 2 chiều cực nóng trên bàn VIP.' },
+        { name: 'Thẩm Yếm Ly', gender: 'Nam', group: 'king', rank: 'Quỷ Vương · SS', badge: 'ss', domain: 'Ngân Hàng Âm Phủ', look: 'Cao 1m86, vest ba mảnh xám tro, kính gọng vàng dây xích mảnh, luôn đeo găng tay lụa trắng che đôi tay lạnh buốt, mùi giấy tiền mới và tuyết tùng.', vibe: 'Nhã nhặn, lễ độ như quý ông nhưng tính lãi cắt cổ và ẩn giấu bản tính cấm dục bệnh kiều.', deal: 'Cho vay tới 50.000.000 MT (thế chấp bằng tài sản hoặc thân xác) · Đập Hắc Phiếu mua đứt quyền dịch vụ riêng để kéo lớp mặt nạ của hắn xuống.' },
+        { name: 'Tạ Vô Khuyết', gender: 'Nữ', group: 'king', rank: 'Quỷ Vương · SS', badge: 'ss', domain: 'Chợ Đêm Vô Diện', look: 'Cao 1m70, búi tóc cài trâm xương trắng, mặt nạ hồ ly sơn mài nứt viền vàng, cầm tẩu thuốc nhả khói đỏ, mùi trầm cổ và mưa đêm.', vibe: 'Lạnh nhạt, nói ít trúng tim đen, nắm giữ 70% tin mật và lối vào Phó Bản lưu động của cả thành phố.', deal: 'Tin mật Cấp S giá 100.000 – 500.000 MT; Khế Ước từ 20.000.000 MT · Có chấp niệm với kẻ dám tháo mặt nạ và nhìn thẳng vào mắt cô.' },
+        { name: 'Bùi Khắc Minh', gender: 'Nam', group: 'general', rank: 'Quỷ Tướng · S', badge: 's', domain: 'Khách Sạn Tầng 13', look: 'Cao 1m88, vai rộng cơ bắp trong đồng phục quản gia đen ép sát cơ thể, cà vạt đỏ sẫm, bảng tên đồng số 13, mùi gỗ đàn hương và da thuộc.', vibe: 'Nghiêm khắc, kỷ luật. Tàn nhẫn với kẻ không tiền nhưng hễ bạn mua thẻ VIP, hắn hóa thành quản gia toàn năng tận tụy phục tùng.', deal: 'Mua quyền VIP 500.000 MT · Khế Ước S giá 3.000.000 MT (hoặc 1 đêm Phòng Tổng Thống).' },
+        { name: 'Hứa Lạc Anh', gender: 'Nữ', group: 'general', rank: 'Quỷ Tướng · S', badge: 's', domain: 'Xưởng Đốt Tro Cũ', look: 'Cao 1m68, áo blouse trắng vương tro xanh ma hỏa ngoài váy ôm đen, kính tròn mảnh, tay cầm ống Hương Khí phát sáng, mùi cồn lạnh và thảo dược.', vibe: 'Dịu dàng đến rợn người — nhà nghiên cứu đầu tiên chạm tới công nghệ đốt Minh Tệ thành Hương Khí của Năm thứ 10.', deal: 'Chữa thương 50.000 – 200.000 MT · Bán ống Hương Khí thô 5.000.000 MT (hoặc đổi bằng buổi khám nghiệm kín cửa).' },
+        { name: 'Cố Hoài An', gender: 'Nam', group: 'human', rank: 'Nhân Loại · Tài Phiệt', badge: 'ss', domain: 'Liên Minh Tài Phiệt Minh Tệ', look: 'Cao 1m84, vest xanh than đặt may, đồng hồ bạch kim, luôn có 2 Quỷ Chấp Luật đeo mặt nạ thuê bằng Minh Tệ theo sau.', vibe: 'Thực dụng, tàn nhẫn, con người giàu nhất Vĩnh Dạ Thành hiện tại — vừa là đối thủ tranh bá vừa là con mồi hấp dẫn để lật đổ.', deal: 'Đấu thương vụ hàng chục triệu MT — có thể liên minh, thu mua tập đoàn hoặc ép hắn ký giấy bán thân khi phá sản.' },
+        { name: 'Kiều Mạn Như', gender: 'Nữ', group: 'human', rank: 'Nhân Loại · Môi Giới', badge: 's', domain: 'Chợ Đêm Vô Diện', look: 'Cao 1m69, tóc bob highlight đỏ rượu, áo khoác da đen, thắt lưng gài dao găm âm khí, mùi cà phê đen và da thuộc.', vibe: 'Lanh lợi, miệng sắc, đã sống sót qua 12 Phó Bản nhờ thuộc nằm lòng khe hở Luật Năm 1 — cánh tay phải đắc lực nếu chia lợi nhuận sòng phẳng.', deal: 'Phí dẫn đường Phó Bản 20.000 – 100.000 MT hoặc chia 20% chiến lợi phẩm.' }
+      ];
+
+      var ORIGINS = [
+        {
+          tier: 'Tay Trắng Lách Luật',
+          mt: '5.000 MT',
+          asset: 'Mắt nhìn kẽ hở Quy Tắc Năm 1 và mối liên hệ sơ với mạng lưới tin chợ đen của Kiều Mạn Như'
+        },
+        {
+          tier: 'Tiểu Tài Phiệt Âm Tệ',
+          mt: '500.000 MT',
+          asset: '40% cổ phần Xưởng Vàng Mã Cổ hóa Minh Tệ thật cùng vài tờ Hắc Phiếu dự phòng'
+        },
+        {
+          tier: 'Kẻ Giữ Bản Thiết Kế Lò Đốt',
+          mt: '50.000 MT',
+          asset: 'Nguyên mẫu Lò Đốt Minh Tệ sơ khai cất giấu kỹ và 1 tia Hương Khí màu xanh ma hỏa hiếm có'
+        }
+      ];
+
+      var PRESETS = [
+        {
+          originIdx: 0,
+          name: 'Lâm Túc',
+          gender: 'Tự do (AnyPOV)',
+          pronouns: 'tôi - ngài / anh / cô',
+          look: 'Áo khoác gió đen cũ kỹ, ánh mắt tỉnh táo đến lạnh lùng, cử chỉ gọn gàng không thừa động tác.',
+          traits: 'Sắc gọn, thực dụng, chuyên đọc vị điểm yếu giao dịch của Quỷ Dị để tay không bắt giặc.',
+          switchPref: 'Linh hoạt Switch 2 chiều (thích vừa bị áp chế vừa dùng Minh Tệ/Khế ước lật kèo)',
+          target: 'Kiều Mạn Như, Tạ Vô Khuyết và Khách Sạn Tầng 13',
+          secret: 'Từng thoát chết khỏi một Phó Bản Cấp A vào tháng đầu Huyết Nguyệt mà không tốn một đồng nào, vẫn giữ mẩu giấy ghi quy tắc ẩn trong lớp lót áo.'
+        },
+        {
+          originIdx: 1,
+          name: 'Tần Dạ',
+          gender: 'Tự do (AnyPOV)',
+          pronouns: 'tôi - ngài / anh / cô',
+          look: 'Áo sơ mi lụa tối màu khoác măng tô dài, phong thái ngạo mạn sang trọng, cổ tay đeo đồng hồ dây kim loại đen.',
+          traits: 'Bình tĩnh, dám chi đậm, thích cảm giác ném Hắc Phiếu lên bàn đàm phán để nhìn Quỷ Tướng lẫn Quỷ Vương đổi sắc mặt.',
+          switchPref: 'Ưu tiên cầm trịch (dùng núi Minh Tệ & Khế ước ép Ma Vương/Quỷ Vương cúi đầu)',
+          target: 'Lục Tích Dao, Thẩm Yếm Ly và Cố Hoài An',
+          secret: 'Xưởng vàng mã cổ của gia tộc bạn từng có liên hệ ngầm với Tháp Huyết Nguyệt — nếu Mặc Huyền Dạ thấy dấu ấn trên khuôn in, hắn sẽ đích thân tìm tới.'
+        },
+        {
+          originIdx: 2,
+          name: 'Hạ Thần',
+          gender: 'Tự do (AnyPOV)',
+          pronouns: 'tôi - ngài / anh / cô',
+          look: 'Áo khoác dài màu tro bụi, đầu ngón tay luôn thoảng mùi tro giấy khét, ánh mắt trầm tĩnh khó đoán.',
+          traits: 'Thâm sâu, kiên nhẫn, biết rõ giá trị khủng khiếp của Hương Khí và tính toán từng bước để thao túng cả hai kỷ nguyên.',
+          switchPref: 'Linh hoạt Switch 2 chiều (thích vừa bị áp chế vừa dùng Minh Tệ/Khế ước lật kèo)',
+          target: 'Hứa Lạc Anh, Mặc Huyền Dạ và Xưởng Đốt Tro Cũ',
+          secret: 'Nhặt được mảnh bản vẽ Máy Đốt Minh Tệ khi vô tình đi lạc vào rìa Phó Bản Lò Đốt Tiền Đổ Nát — biết trước rằng đến Năm thứ 10, Hương Khí sẽ thay thế Minh Tệ giấy.'
+        }
+      ];
+
+      var SCENES = [
+        {
+          kicker: 'Cảnh 1 (Mặc định) · Phố Cổ Chợ Đêm Vô Diện',
+          title: 'Lời Mời Từ Tầng Hai Lầu Trà Vô Diện',
+          text: '*Năm Thứ 1 · Tháng 6 · Ngày 18 · 22:15 — Phố Cổ Chợ Đêm Vô Diện, Vĩnh Dạ Thành (Ánh Huyết Nguyệt đỏ thẫm rọi xuống mái ngói đen, mùi trầm hương, tro vàng mã và khói tẩu thuốc ngọt đắng quyện trong gió đêm)*\n\nHàng trăm chiếc đèn lồng giấy đỏ treo dọc con phố cổ khẽ đung đưa trong làn sương mỏng. Phía cuối hẻm, hai gã mặc vest rách nát vừa quỳ sụp trước một con Ác Quỷ Cấp C — khẩu súng ngắn rơi lăn lóc vô ích bên vũng nước đen, còn con quỷ chỉ lật xem mấy tờ Minh Tệ nhàu nát rồi khịt mũi bỏ đi khi đủ tiền mua mạng.\n\nDưới mái hiên quán trà cũ, Kiều Mạn Như xoay tròn đồng xu âm tệ giữa các ngón tay, ánh mắt sắc lẹm hướng về phía bạn:\n"Khách Sạn Tầng 13 vừa mở cửa phụ ở ngã tư phía Đông cách đây hai mươi phút, còn Ngân Hàng Âm Phủ đang gom gấp cổ vật cấp B trước nửa đêm. Tính đi săn một mẻ Minh Tệ lớn, hay định lên lầu hai mua thẳng tin mật từ chỗ bà Tạ?"\n\nNgay phía trên, cánh cửa sổ gỗ tầng hai hé mở. Sau lớp mặt nạ hồ ly sơn mài nứt viền vàng, Tạ Vô Khuyết gõ nhẹ đầu tẩu thuốc khói đỏ xuống lan can:\n"Đứng dưới gió lạnh làm gì? Nếu trong túi có đủ Minh Tệ — hoặc có thứ gì thú vị hơn tiền giấy — thì bước lên đây."'
+        },
+        {
+          kicker: 'Cảnh 2 · Sòng Bạc Vạn Quỷ "Huyết Dạ"',
+          title: 'Ván Cược Bằng Hắc Phiếu & Thân Xác',
+          text: '*Năm Thứ 1 · Tháng 6 · Ngày 18 · 23:10 — Đại Sảnh VIP, Sòng Bạc Vạn Quỷ "Huyết Dạ" (Đèn chùm pha lê đỏ hắt sáng bàn bài bọc nhung đen, mùi rượu vang đỏ và khói thuốc ngọt gắt)*\n\nNgồi vắt chéo chân trên chiếc ghế bành cao ở đầu bàn, Lục Tích Dao xoay quân bài mạ vàng giữa những ngón tay sơn đỏ thẫm, tà sườn xám nhung đen xẻ cao lấp lánh dưới ánh đèn đỏ:\n"Ghế trống vừa có chủ mới rời đi rồi. Muốn ngồi xuống đặt cược bằng Minh Tệ, hay muốn thử chơi một ván lớn hơn — cược thẳng một đêm Khế Ước Thân Xác với tôi?"\n\nCách đó ba bước, Thẩm Yếm Ly trong bộ vest xám tro ba mảnh chỉnh tề khẽ đẩy gọng kính dây xích vàng, đôi găng tay lụa trắng đặt lên tập hợp đồng vay nợ bìa đen:\n"Nếu quý khách thiếu vốn cho ván bài của Ma Vương Lục, Ngân Hàng Âm Phủ luôn sẵn lòng giải ngân ngay tại chỗ năm triệu Minh Tệ — lãi suất tính theo tuần, hoặc thanh toán trực tiếp tại văn phòng riêng của tôi."'
+        },
+        {
+          kicker: 'Cảnh 3 · Rìa Xưởng Đốt Tro Cũ & Tháp Huyết Nguyệt',
+          title: 'Tia Hương Khí Đầu Tiên & Ánh Nhìn Của Ma Vương',
+          text: '*Năm Thứ 1 · Tháng 6 · Ngày 19 · 00:05 — Ranh Giới Đại Lộ Tài Phiệt & Xưởng Đốt Tro Cũ (Sương đêm pha ánh đỏ Huyết Nguyệt và vệt khói xanh ma hỏa mỏng, mùi giấy tiền cháy và cồn lạnh)*\n\nQua ô cửa kính vỡ của Xưởng Đốt Tro Cũ, một vệt sáng xanh lục ma hỏa chợt lóe lên rồi tắt ngấm. Hứa Lạc Anh bước ra trong áo blouse trắng vương tro xanh, tay nâng ống thủy tinh nhỏ còn đọng vệt sương ma hỏa:\n"Thật hiếm khi có khách tìm tới tận đây vào giờ này. Mùi của làn khói vừa rồi… bạn nhận ra nó đáng giá bao nhiêu tờ Minh Tệ chứ?"\n\nPhía đầu đường, chiếc xe bọc thép của Cố Hoài An vừa dừng lại thì hai Quỷ Chấp Luật bảo vệ đột ngột run rẩy cúi rạp đầu. Trên ban công đá đen của Tháp Huyết Nguyệt phía trên, Mặc Huyền Dạ đứng ngược sáng trăng đỏ, giọng trầm lạnh rơi xuống giữa màn đêm:\n"Đốt tiền của ta để tạo ra thứ khói đó ngay dưới chân tháp… các ngươi định trả cái giá nào cho sự to gan này?"'
+        }
+      ];
+
+      var MIGRATE_PART_1 = [
+        '(OOC: LỆNH CHUYỂN SINH — TỔNG KẾT TOÀN BỘ HỒ SƠ ĐỂ CHUYỂN PHÒNG CHAT MỚI)',
+        '',
+        'Hãy DỪNG CÂU CHUYỆN NGAY TẠI ĐÂY.',
+        '- KHÔNG đẩy cốt truyện thêm, KHÔNG viết tiếp cảnh hay lời thoại mới.',
+        '- Chỉ dùng văn bản thuần, đề mục và gạch đầu dòng rõ ràng để tôi dễ đọc và chỉnh sửa.',
+        '- KHÔNG tóm tắt qua loa, KHÔNG làm mềm hóa tính cách các Ma Vương/Quỷ Vương/Tài Phiệt và KHÔNG bịa thêm chi tiết. Chi tiết nào không nhớ chắc ghi thẳng [Chưa rõ - cần người chơi bổ sung].',
+        '',
+        'Hãy viết bản HỒ SƠ CHUYỂN SINH đầy đủ theo đúng 9 MỤC:',
+        'I. KỶ NGUYÊN, MỐC THỜI GIAN & KHÔNG GIAN HIỆN TẠI (Năm 1 hay Năm 10 Hương Khí, tình trạng Luật Hạn Chế, địa điểm).',
+        'II. HỒ SƠ NHÂN VẬT & SỔ TÀI SẢN CHI TIẾT (Tên, giới tính, xưng hô — tuổi giữ nguyên để mở nếu chưa khai báo; số dư Minh Tệ chính xác, Hương Khí, tài sản/nợ, bí mật ĐÃ LỘ vs CHƯA LỘ).',
+        'III. DANH SÁCH KHẾ ƯỚC QUỶ DỊ & THUỘC HẠ ĐANG NẮM GIỮ (Tên Quỷ, cấp bậc, năng lực, cái giá, ai cầm kèo, vị trí Ấn Ký).',
+        'IV. BẢN ĐỒ QUAN HỆ 8 NHÂN VẬT TRỌNG TÂM (Mặc Huyền Dạ, Lục Tích Dao, Thẩm Yếm Ly, Tạ Vô Khuyết, Bùi Khắc Minh, Hứa Lạc Anh, Cố Hoài An, Kiều Mạn Như).',
+        'V. BIÊN NIÊN SỬ SỰ KIỆN, GIAO DỊCH LỚN & PHÓ BẢN ĐÃ QUA (kèm Cooldown Phó Bản tự kéo).',
+        'VI. TƯỜNG LỬA NHẬN THỨC (Ai ĐÃ BIẾT gì vs. Tuyệt đối CHƯA BIẾT gì).',
+        'VII. LỊCH SỬ THÂN MẬT 18+ & THẾ SWITCH 2 CHIỀU.',
+        'VIII. KHUNG HÌNH ĐÓNG BĂNG CỦA CẢNH HIỆN TẠI (trích 2–4 câu cuối cùng trước lúc dừng).',
+        'IX. GHI CHÚ VĂN PHONG, CHẾ ĐỘ (/nsfw, /mood, /length) & THỎA THUẬN RIÊNG.'
+      ].join('\n');
+
+      var MIGRATE_PART_2 = [
+        '(OOC: NẠP HỒ SƠ CHUYỂN SINH — TIẾP TỤC CÂU CHUYỆN TỪ PHÒNG CHAT CŨ)',
+        '',
+        'Dưới đây là toàn bộ HỒ SƠ CHUYỂN SINH 9 mục từ phòng chat trước. Hãy thực hiện đúng 5 yêu cầu sau:',
+        '1. Ghi nhận toàn bộ thông tin bên dưới là sự thật cố định — không cộng trừ sai số dư Minh Tệ/Hương Khí, không xóa Khế Ước và không làm mềm hóa cốt cách các Ma Vương/Quỷ Vương/Tài Phiệt.',
+        '2. Giữ chặt Tường lửa nhận thức theo Mục VI: từng nhân vật chỉ biết phần ĐÃ BIẾT, tuyệt đối không biết phần CHƯA BIẾT.',
+        '3. Khôi phục chính xác Kỷ nguyên (Năm 1 → Năm 10), số dư Minh Tệ, Hương Khí, Khế Ước, Cooldown Phó Bản, thế Switch, chế độ /nsfw, /mood, /length và hiển thị đầy đủ trong Sổ Cái Huyết Nguyệt cuối lượt.',
+        '4. Giữ nguyên nguyên tắc nhập vai (không viết hộ lời thoại/hành động của tôi, không tự gán tuổi nếu tôi để mở, không hỏi chọn A/B cuối lượt).',
+        '5. Tóm tắt nối nhịp thật gọn trong 2–3 câu ngay tại KHUNG HÌNH ĐÓNG BĂNG (Mục VIII), rồi tiếp tục câu chuyện tự nhiên ngay từ đúng khoảnh khắc đó.',
+        '',
+        '--- BẮT ĐẦU HỒ SƠ CHUYỂN SINH ---',
+        '',
+        '[Dán toàn bộ bản Hồ Sơ Chuyển Sinh 9 mục từ phòng chat cũ vào đây]',
+        '',
+        '--- KẾT THÚC HỒ SƠ CHUYỂN SINH ---'
+      ].join('\n');
+
+      var currentOriginIdx = 0;
+
+      function escapeXml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&apos;');
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function showToast(msg) {
+        var el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('is-visible');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(function () {
+          el.classList.remove('is-visible');
+        }, 2400);
+      }
+
+      function copyText(text, successMsg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast(successMsg);
+          }, function () {
+            fallbackCopy(text, successMsg);
+          });
+        } else {
+          fallbackCopy(text, successMsg);
+        }
+      }
+
+      function fallbackCopy(text, successMsg) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast(successMsg);
+        } catch (e) {
+          showToast('Không thể tự sao chép, bạn hãy bôi đen và nhấn Ctrl+C.');
+        }
+        document.body.removeChild(ta);
+      }
+
+      function renderRanks() {
+        var tbody = document.getElementById('rankTableBody');
+        tbody.innerHTML = RANKS.map(function (r) {
+          return '<tr>' +
+            '<td><strong>' + escapeHtml(r.rank) + '</strong></td>' +
+            '<td>' + escapeHtml(r.title) + '</td>' +
+            '<td>' + escapeHtml(r.bribe) + '</td>' +
+            '<td>' + escapeHtml(r.hire) + '</td>' +
+            '<td>' + escapeHtml(r.contract) + '</td>' +
+            '</tr>';
+        }).join('');
+      }
+
+      function renderZones() {
+        var grid = document.getElementById('zonesGrid');
+        grid.innerHTML = ZONES.map(function (z) {
+          var kickerCls = z.tone === 'crimson' ? 'card-kicker--crimson' : (z.tone === 'incense' ? 'card-kicker--incense' : '');
+          return '<article class="card card--' + z.tone + '">' +
+            '<span class="card-kicker ' + kickerCls + '">' + escapeHtml(z.tag) + '</span>' +
+            '<h3>' + escapeHtml(z.name) + '</h3>' +
+            '<p>' + escapeHtml(z.desc) + '</p>' +
+            '<ul class="meta-list"><li><strong>Thế lực chính:</strong> ' + escapeHtml(z.owner) + '</li></ul>' +
+            '</article>';
+        }).join('');
+      }
+
+      function renderInstances() {
+        var grid = document.getElementById('instancesGrid');
+        grid.innerHTML = INSTANCES.map(function (i) {
+          var kickerCls = i.tone === 'crimson' ? 'card-kicker--crimson' : (i.tone === 'incense' ? 'card-kicker--incense' : '');
+          return '<article class="card card--' + i.tone + '">' +
+            '<span class="card-kicker ' + kickerCls + '">' + escapeHtml(i.rank) + '</span>' +
+            '<h3>' + escapeHtml(i.name) + '</h3>' +
+            '<ul class="meta-list">' +
+              '<li><strong>Cách vào:</strong> ' + escapeHtml(i.entry) + '</li>' +
+              '<li><strong>Luật sinh tử:</strong> ' + escapeHtml(i.rule) + '</li>' +
+              '<li><strong>Lách luật bằng Minh Tệ:</strong> ' + escapeHtml(i.cheat) + '</li>' +
+              '<li><strong>Phần thưởng:</strong> ' + escapeHtml(i.reward) + '</li>' +
+            '</ul>' +
+            '</article>';
+        }).join('');
+      }
+
+      function renderChars(filter) {
+        var grid = document.getElementById('charsGrid');
+        var list = CHARACTERS.filter(function (c) {
+          if (filter === 'all') return true;
+          if (filter === 'Nam' || filter === 'Nữ') return c.gender === filter;
+          return c.group === filter;
+        });
+        grid.innerHTML = list.map(function (c) {
+          var cardTone = c.badge === 'sss' ? 'crimson' : (c.badge === 's' ? 'incense' : 'gold');
+          return '<article class="card card--' + cardTone + '">' +
+            '<div class="char-top">' +
+              '<div>' +
+                '<h3>' + escapeHtml(c.name) + '</h3>' +
+                '<p style="font-size:0.84rem;color:var(--text-muted);">' + escapeHtml(c.domain) + '</p>' +
+              '</div>' +
+              '<div class="char-tags">' +
+                '<span class="mini-tag mini-tag--' + c.badge + '">' + escapeHtml(c.rank) + '</span>' +
+                '<span class="mini-tag">' + escapeHtml(c.gender) + '</span>' +
+              '</div>' +
+            '</div>' +
+            '<ul class="meta-list">' +
+              '<li><strong>Ngoại hình &amp; Mùi hương:</strong> ' + escapeHtml(c.look) + '</li>' +
+              '<li><strong>Khí chất:</strong> ' + escapeHtml(c.vibe) + '</li>' +
+              '<li><strong>Giao dịch &amp; Switch:</strong> ' + escapeHtml(c.deal) + '</li>' +
+            '</ul>' +
+            '</article>';
+        }).join('');
+      }
+
+      function renderScenes() {
+        var wrap = document.getElementById('scenesContainer');
+        wrap.innerHTML = SCENES.map(function (s, idx) {
+          return '<article class="scene-box">' +
+            '<div class="scene-head">' +
+              '<div>' +
+                '<span class="card-kicker">' + escapeHtml(s.kicker) + '</span>' +
+                '<h3 style="margin:4px 0 0;font-family:var(--font-serif);font-size:1.45rem;">' + escapeHtml(s.title) + '</h3>' +
+              '</div>' +
+              '<button type="button" class="btn btn--gold btn--sm" data-copy-scene="' + idx + '">Sao chép cảnh này</button>' +
+            '</div>' +
+            '<div class="scene-body">' + escapeHtml(s.text) + '</div>' +
+            '</article>';
+        }).join('');
+
+        wrap.querySelectorAll('[data-copy-scene]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var idx = Number(btn.getAttribute('data-copy-scene'));
+            copyText(SCENES[idx].text, 'Đã sao chép ' + SCENES[idx].title + '!');
+          });
+        });
+      }
+
+      function buildXmlString() {
+        var origin = ORIGINS[currentOriginIdx];
+        var name = document.getElementById('f-name').value.trim() || 'Chưa đặt tên';
+        var gender = document.getElementById('f-gender').value.trim() || 'Tự do (AnyPOV)';
+        var rawAge = document.getElementById('f-age').value.trim();
+        var age = rawAge ? rawAge : 'để mở (trưởng thành)';
+        var pronouns = document.getElementById('f-pronouns').value.trim() || 'tôi - ngài / anh / cô';
+        var look = document.getElementById('f-look').value.trim() || 'Tự mô tả trong cảnh';
+        var traits = document.getElementById('f-traits').value.trim() || 'Bình tĩnh, sắc sảo, thực dụng';
+        var switchPref = document.getElementById('f-switch').value.trim();
+        var target = document.getElementById('f-target').value.trim() || 'Tự do khám phá Vĩnh Dạ Thành';
+        var secret = document.getElementById('f-secret').value.trim() || 'Giữ kín thực lực và kế hoạch thật sự';
+
+        return [
+          '<user_profile>',
+          '  <player name="' + escapeXml(name) + '" gender="' + escapeXml(gender) + '" age="' + escapeXml(age) + '" pronouns="' + escapeXml(pronouns) + '" />',
+          '  <origin tier="' + escapeXml(origin.tier) + '" starting_minh_te="' + escapeXml(origin.mt) + '" starting_asset="' + escapeXml(origin.asset) + '" />',
+          '  <appearance look="' + escapeXml(look) + '" traits="' + escapeXml(traits) + '" />',
+          '  <dynamic switch_preference="' + escapeXml(switchPref) + '" target_factions="' + escapeXml(target) + '" />',
+          '  <secrets ooc_only="true">' + escapeXml(secret) + '</secrets>',
+          '</user_profile>'
+        ].join('\n');
+      }
+
+      function updateXmlPreview() {
+        document.getElementById('xmlPreview').textContent = buildXmlString();
+      }
+
+      function setOrigin(idx) {
+        currentOriginIdx = idx;
+        document.querySelectorAll('.origin-btn').forEach(function (btn) {
+          var isSelected = Number(btn.getAttribute('data-origin')) === idx;
+          btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+        });
+        updateXmlPreview();
+      }
+
+      function switchTab(tabName) {
+        document.querySelectorAll('.tab-btn').forEach(function (btn) {
+          var active = btn.getAttribute('data-tab') === tabName;
+          btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        document.querySelectorAll('.panel').forEach(function (panel) {
+          panel.classList.toggle('is-active', panel.id === 'panel-' + tabName);
+        });
+      }
+
+      function bindEvents() {
+        document.querySelectorAll('.tab-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            switchTab(btn.getAttribute('data-tab'));
+          });
+        });
+
+        document.getElementById('jumpToBuilderBtn').addEventListener('click', function () {
+          switchTab('builder');
+          document.getElementById('panel-builder').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+
+        document.querySelectorAll('.chip').forEach(function (chip) {
+          chip.addEventListener('click', function () {
+            document.querySelectorAll('.chip').forEach(function (c) {
+              c.setAttribute('aria-pressed', 'false');
+            });
+            chip.setAttribute('aria-pressed', 'true');
+            renderChars(chip.getAttribute('data-filter'));
+          });
+        });
+
+        document.querySelectorAll('.origin-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            setOrigin(Number(btn.getAttribute('data-origin')));
+          });
+        });
+
+        document.querySelectorAll('[data-preset]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var p = PRESETS[Number(btn.getAttribute('data-preset'))];
+            setOrigin(p.originIdx);
+            document.getElementById('f-name').value = p.name;
+            document.getElementById('f-gender').value = p.gender;
+            document.getElementById('f-age').value = '';
+            document.getElementById('f-pronouns').value = p.pronouns;
+            document.getElementById('f-look').value = p.look;
+            document.getElementById('f-traits').value = p.traits;
+            document.getElementById('f-switch').value = p.switchPref;
+            document.getElementById('f-target').value = p.target;
+            document.getElementById('f-secret').value = p.secret;
+            updateXmlPreview();
+            showToast('Đã nạp hồ sơ mẫu ' + p.name + ' (tuổi trưởng thành để mở).');
+          });
+        });
+
+        ['f-name', 'f-gender', 'f-age', 'f-pronouns', 'f-look', 'f-traits', 'f-switch', 'f-target', 'f-secret'].forEach(function (id) {
+          var el = document.getElementById(id);
+          el.addEventListener('input', updateXmlPreview);
+          el.addEventListener('change', updateXmlPreview);
+        });
+
+        document.getElementById('copyXmlStartBtn').addEventListener('click', function () {
+          copyText(buildXmlString() + '\n\nBắt đầu', 'Đã sao chép khối XML + chữ Bắt đầu!');
+        });
+
+        document.getElementById('copyXmlOnlyBtn').addEventListener('click', function () {
+          copyText(buildXmlString(), 'Đã sao chép khối XML hồ sơ!');
+        });
+
+        document.getElementById('copyMigrate1Btn').addEventListener('click', function () {
+          copyText(MIGRATE_PART_1, 'Đã sao chép Lệnh Chuyển Sinh (Phần 1)!');
+        });
+
+        document.getElementById('copyMigrate2Btn').addEventListener('click', function () {
+          copyText(MIGRATE_PART_2, 'Đã sao chép Lệnh Nạp Chuyển Sinh (Phần 2)!');
+        });
+      }
+
+      renderRanks();
+      renderZones();
+      renderInstances();
+      renderChars('all');
+      renderScenes();
+      document.getElementById('migratePart1').textContent = MIGRATE_PART_1;
+      document.getElementById('migratePart2').textContent = MIGRATE_PART_2;
+      setOrigin(1);
+      bindEvents();
+    })();
+  </script>
+</body>
+</html>
