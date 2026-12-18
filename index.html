@@ -1256,13 +1256,20 @@
       flex: 1;
       min-height: 0;
       background: #0C1018;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .p-gcanvas {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      background: #0C1018;
       background-image:
         linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
         linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
       background-size: 24px 24px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
       overflow: hidden;
     }
 
@@ -1300,8 +1307,12 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      transform: translate(-50%, -100%);
+      transform: translate(-50%, -18px);
       cursor: pointer;
+    }
+
+    .p-pin--me {
+      transform: translate(-50%, -8px);
     }
 
     .p-pdot {
@@ -1366,7 +1377,59 @@
       font-size: 0.68rem;
       font-weight: 600;
       color: var(--gold);
+      cursor: pointer;
+      transition: all var(--ease);
     }
+    .p-wact:hover,
+    .p-wact[aria-pressed="true"] {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+      color: #FAF6EE;
+    }
+
+    .p-call-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      padding: 8px 12px;
+      background: #10101A;
+      border-bottom: 1px solid var(--line);
+    }
+    .p-ctab {
+      padding: 6px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: #161624;
+      color: var(--text-secondary);
+      font-size: 0.7rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .p-ctab[aria-pressed="true"] {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+      color: #FAF6EE;
+    }
+    .p-keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      padding: 10px 18px;
+    }
+    .p-key {
+      height: 40px;
+      border-radius: 50%;
+      width: 48px;
+      margin: 0 auto;
+      border: 1px solid var(--line-strong);
+      background: #171725;
+      color: #FAF6EE;
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .p-key:hover { border-color: var(--gold); background: var(--gold-soft); }
 
     .p-tx {
       display: flex;
@@ -2127,8 +2190,20 @@
       var currentSimMode = 'money';
       var currentPhoneApp = 'home';
       var activeChatThread = null;
-      var callState = 'ringing';
+      var callState = 'idle';
+      var callSubTab = 'recents';
+      var activeCaller = { name: 'Lục Tích Dao', sub: 'Ma Vương SSS · Sòng Bạc Vạn Quỷ', av: 'TD' };
+      var dialNumber = '';
+      var walletAction = null;
+      var walletLogs = [];
       var selectedMapPinIdx = 1;
+
+      var CALL_RECENTS = [
+        { name: 'Lục Tích Dao', sub: 'Ma Vương SSS · Sòng Bạc Vạn Quỷ', av: 'TD', avCls: '', time: '22:15', status: 'Gọi nhỡ (1)', missed: true },
+        { name: 'Kiều Mạn Như', sub: 'Môi Giới Chợ Đen', av: 'MN', avCls: 'p-cav--t', time: '21:50', status: 'Cuộc gọi đến · 02:14', missed: false },
+        { name: 'Thẩm Yếm Ly', sub: 'Giám Đốc Ngân Hàng Âm Phủ', av: 'YL', avCls: 'p-cav--v', time: '20:30', status: 'Cuộc gọi đi · 01:08', missed: false },
+        { name: 'Mặc Huyền Dạ', sub: 'Ma Vương SSS · Tháp Huyết Nguyệt', av: 'HD', avCls: 'p-cav--g', time: 'Hôm qua', status: 'Đường dây mã hóa', missed: false }
+      ];
 
       var CHAT_THREADS = [
         {
@@ -2190,10 +2265,10 @@
       ];
 
       var MAP_PINS = [
-        { name: 'Chợ Đêm Vô Diện (Vị trí của bạn)', dist: '0 m · Đang đứng tại đây', info: 'Quỷ Vương Tạ Vô Khuyết · An toàn nếu có Minh Tệ', left: '30%', top: '52%', cls: 'p-pdot--me', tag: 'Bạn · Chợ Đêm' },
-        { name: 'Sòng Bạc Vạn Quỷ "Huyết Dạ"', dist: '1,4 km · 6 phút đi bộ', info: 'Ma Vương Lục Tích Dao · Cược Hắc Phiếu & Thân Xác', left: '72%', top: '34%', cls: '', tag: 'Sòng Bạc Huyết Dạ' },
-        { name: 'Ngân Hàng Âm Phủ & Đại Lộ Tài Phiệt', dist: '2,1 km · 9 phút', info: 'Quỷ Vương Thẩm Yếm Ly · Hạn mức vay 50.000.000 MT', left: '68%', top: '63%', cls: 'p-pdot--gold', tag: 'Ngân Hàng Âm Phủ' },
-        { name: 'Tháp Huyết Nguyệt & Xưởng Đốt Tro', dist: '3,8 km · 14 phút', info: 'Ma Vương Mặc Huyền Dạ · Phát hiện tia Hương Khí', left: '28%', top: '26%', cls: 'p-pdot--teal', tag: 'Tháp & Xưởng Đốt' }
+        { name: 'Chợ Đêm Vô Diện (Vị trí của bạn)', dist: '0 m · Đang đứng tại đây', info: 'Quỷ Vương Tạ Vô Khuyết · An toàn nếu có Minh Tệ', x: 30, y: 66, cls: 'p-pdot--me', tag: 'Bạn · Chợ Đêm' },
+        { name: 'Sòng Bạc Vạn Quỷ "Huyết Dạ"', dist: '1,4 km · 6 phút đi bộ', info: 'Ma Vương Lục Tích Dao · Cược Hắc Phiếu & Thân Xác', x: 72, y: 38, cls: '', tag: 'Sòng Bạc Huyết Dạ' },
+        { name: 'Ngân Hàng Âm Phủ & Đại Lộ Tài Phiệt', dist: '2,1 km · 9 phút', info: 'Quỷ Vương Thẩm Yếm Ly · Hạn mức vay 50.000.000 MT', x: 70, y: 78, cls: 'p-pdot--gold', tag: 'Ngân Hàng Âm Phủ' },
+        { name: 'Tháp Huyết Nguyệt & Xưởng Đốt Tro', dist: '3,8 km · 14 phút', info: 'Ma Vương Mặc Huyền Dạ · Phát hiện tia Hương Khí', x: 28, y: 26, cls: 'p-pdot--teal', tag: 'Tháp & Xưởng Đốt' }
       ];
 
       function escapeXml(str) {
@@ -2368,6 +2443,15 @@
       function openPhoneApp(app) {
         currentPhoneApp = app;
         if (app !== 'chat') activeChatThread = null;
+        if (app !== 'wallet') walletAction = null;
+        if (app !== 'call') callState = 'idle';
+        renderPhoneApp();
+      }
+
+      function startCallWith(callerObj) {
+        activeCaller = callerObj;
+        currentPhoneApp = 'call';
+        callState = 'ringing';
         renderPhoneApp();
       }
 
@@ -2453,21 +2537,75 @@
               '<div class="p-compose"><span class="p-cbox">Nhắn tin cho ' + escapeHtml(th.name) + '…</span><span class="p-csend">➤</span></div>';
           }
         } else if (currentPhoneApp === 'call') {
-          var statusLine = callState === 'answered'
-            ? 'ĐANG KẾT NỐI · 00:14 — "Ghế VIP trống rồi, con bạc nhỏ."'
-            : (callState === 'declined' ? 'ĐÃ TỪ CHỐI · Để lại 1 tin nhắn thoại.' : 'ĐANG ĐỔ CHUÔNG · Đường dây mã hóa Ma Vương');
-          bodyHtml =
-            '<div class="p-call-full">' +
-              '<div class="p-avatar">☎</div>' +
-              '<div style="font-family:var(--font-serif);font-size:1.5rem;font-weight:700;color:#FAF6EE;">Lục Tích Dao</div>' +
-              '<div style="font-size:0.75rem;color:#FF8E9E;">Ma Vương SSS · Sòng Bạc Vạn Quỷ</div>' +
-              '<div style="font-size:0.78rem;color:var(--text-secondary);">' + escapeHtml(statusLine) + '</div>' +
-              '<div style="display:flex;gap:12px;margin-top:18px;">' +
-                '<button type="button" class="btn btn--primary btn--sm" id="phoneAcceptBtn">Nghe máy</button>' +
-                '<button type="button" class="btn btn--sm" id="phoneDeclineBtn">Từ chối</button>' +
-              '</div>' +
-            '</div>';
+          if (callState !== 'idle') {
+            backLabel = '‹ Âm Thoại';
+            navTitle = 'Đang gọi · Âm Thoại';
+            var statusLine = callState === 'answered'
+              ? 'ĐANG KẾT NỐI · 00:14 — Đường dây mã hóa ổn định.'
+              : (callState === 'declined' ? 'CUỘC GỌI ĐÃ KẾT THÚC.' : 'ĐANG ĐỔ CHUÔNG…');
+            bodyHtml =
+              '<div class="p-call-full">' +
+                '<div class="p-avatar">' + escapeHtml(activeCaller.av || '☎') + '</div>' +
+                '<div style="font-family:var(--font-serif);font-size:1.48rem;font-weight:700;color:#FAF6EE;">' + escapeHtml(activeCaller.name) + '</div>' +
+                '<div style="font-size:0.74rem;color:#FF8E9E;">' + escapeHtml(activeCaller.sub) + '</div>' +
+                '<div style="font-size:0.76rem;color:var(--text-secondary);">' + escapeHtml(statusLine) + '</div>' +
+                '<div style="display:flex;gap:12px;margin-top:18px;">' +
+                  '<button type="button" class="btn btn--primary btn--sm" id="phoneAcceptBtn">Nghe máy</button>' +
+                  '<button type="button" class="btn btn--sm" id="phoneDeclineBtn">Tắt máy</button>' +
+                '</div>' +
+              '</div>';
+          } else {
+            var subHtml = '';
+            if (callSubTab === 'recents') {
+              subHtml = '<div class="p-clist">' + CALL_RECENTS.map(function (c, idx) {
+                return '<button type="button" class="p-crow" data-call-idx="' + idx + '">' +
+                  '<span class="p-cav ' + c.avCls + '">' + escapeHtml(c.av) + '</span>' +
+                  '<span class="p-cinfo">' +
+                    '<span class="p-ctop"><strong>' + escapeHtml(c.name) + '</strong><span>' + escapeHtml(c.time) + '</span></span>' +
+                    '<span class="p-cprev" style="' + (c.missed ? 'color:#FF7B8E;' : '') + '">' + escapeHtml(c.status) + '</span>' +
+                  '</span>' +
+                  '<span style="color:var(--incense);font-size:0.9rem;">☎</span>' +
+                '</button>';
+              }).join('') + '</div>';
+            } else {
+              var keys = ['1','2','3','4','5','6','7','8','9','*','0','#'];
+              subHtml =
+                '<div style="padding:12px;text-align:center;font-family:var(--font-mono);font-size:1.15rem;color:#FAF6EE;min-height:46px;letter-spacing:0.08em;">' + (escapeHtml(dialNumber) || '<span style="color:var(--text-muted);font-size:0.76rem;">Nhập số Âm Mạng…</span>') + '</div>' +
+                '<div class="p-keypad">' + keys.map(function (k) {
+                  return '<button type="button" class="p-key" data-dial-key="' + k + '">' + k + '</button>';
+                }).join('') + '</div>' +
+                '<div style="display:flex;justify-content:center;gap:10px;padding:6px 14px 12px;">' +
+                  '<button type="button" class="btn btn--primary btn--sm" id="dialCallBtn">Gọi ngay</button>' +
+                  '<button type="button" class="btn btn--sm" id="dialClearBtn">Xóa</button>' +
+                '</div>';
+            }
+            bodyHtml =
+              '<div class="p-call-tabs">' +
+                '<button type="button" class="p-ctab" aria-pressed="' + (callSubTab === 'recents' ? 'true' : 'false') + '" data-call-tab="recents">Gần đây</button>' +
+                '<button type="button" class="p-ctab" aria-pressed="' + (callSubTab === 'keypad' ? 'true' : 'false') + '" data-call-tab="keypad">Bàn phím</button>' +
+              '</div>' + subHtml;
+          }
         } else if (currentPhoneApp === 'wallet') {
+          var actionPanel = '';
+          if (walletAction === 'transfer') {
+            actionPanel =
+              '<div class="p-bubble">' +
+                '<strong>Chuyển nhanh 50.000 MT:</strong>' +
+                '<div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap;">' +
+                  '<button type="button" class="btn btn--accent btn--sm" data-do-tx="Chuyển Kiều Mạn Như|-50.000 MT">Gửi Kiều Mạn Như</button>' +
+                  '<button type="button" class="btn btn--accent btn--sm" data-do-tx="Hối lộ Chợ Đêm|-50.000 MT">Gửi Tạ Vô Khuyết</button>' +
+                '</div>' +
+              '</div>';
+          } else if (walletAction === 'loan') {
+            actionPanel =
+              '<div class="p-bubble">' +
+                '<strong>Vay nóng Ngân Hàng Âm Phủ (Thẩm Yếm Ly):</strong><br>Giải ngân tức thì +1.000.000 MT (lãi 20%/tuần hoặc phụ lục Khế Ước Thân Xác).' +
+                '<div style="margin-top:6px;"><button type="button" class="btn btn--primary btn--sm" data-do-tx="Giải ngân Ngân Hàng Âm Phủ|+1.000.000 MT">Xác nhận giải ngân</button></div>' +
+              '</div>';
+          }
+          var logsHtml = walletLogs.map(function (l) {
+            return '<div class="p-tx"><span>' + escapeHtml(l.label) + '</span><strong style="color:' + (l.amt.charAt(0) === '+' ? 'var(--incense)' : '#FF7B8E') + ';">' + escapeHtml(l.amt) + '</strong></div>';
+          }).join('');
           bodyHtml =
             '<div class="p-app-body">' +
               '<div style="padding:16px;border-radius:16px;background:linear-gradient(135deg,#1D1826,#0D0C12);border:1px solid var(--gold-border);">' +
@@ -2475,8 +2613,14 @@
                 '<div style="font-family:var(--font-serif);font-size:1.85rem;font-weight:700;color:var(--gold);margin:6px 0 2px;">' + escapeHtml(origin.mt) + '</div>' +
                 '<div style="font-family:var(--font-mono);font-size:0.74rem;color:var(--incense);">Hương Khí: ' + escapeHtml(incenseText) + '</div>' +
               '</div>' +
-              '<div class="p-wacts"><span class="p-wact">Chuyển MT</span><span class="p-wact">Vay Âm</span><span class="p-wact">Đốt Khí</span></div>' +
+              '<div class="p-wacts">' +
+                '<button type="button" class="p-wact" aria-pressed="' + (walletAction === 'transfer' ? 'true' : 'false') + '" data-wact="transfer">Chuyển MT</button>' +
+                '<button type="button" class="p-wact" aria-pressed="' + (walletAction === 'loan' ? 'true' : 'false') + '" data-wact="loan">Vay Âm</button>' +
+                '<button type="button" class="p-wact" aria-pressed="false" data-wact="burn">Đốt Khí</button>' +
+              '</div>' +
+              actionPanel +
               '<div class="p-tx"><span>Số dư khởi tạo</span><strong style="color:var(--gold);">+' + escapeHtml(origin.mt) + '</strong></div>' +
+              logsHtml +
               '<div class="p-bubble"><strong>Tài sản sở hữu:</strong> ' + escapeHtml(origin.asset) + '</div>' +
             '</div>';
         } else if (currentPhoneApp === 'contract') {
@@ -2504,23 +2648,29 @@
               '<div class="p-bubble"><strong>Chuyến Tàu 00:44 (C–A):</strong> Mở sau 2 giờ 26 phút.</div>' +
             '</div>';
         } else if (currentPhoneApp === 'map') {
+          var mePin = MAP_PINS[0];
           var pin = MAP_PINS[selectedMapPinIdx];
           var pinsHtml = MAP_PINS.map(function (p, i) {
-            return '<button type="button" class="p-pin" data-map-pin="' + i + '" style="left:' + p.left + ';top:' + p.top + ';">' +
+            return '<button type="button" class="p-pin ' + (i === 0 ? 'p-pin--me' : '') + '" data-map-pin="' + i + '" style="left:' + p.x + '%;top:' + p.y + '%;">' +
               '<span class="p-pdot ' + p.cls + '"></span>' +
               '<span class="p-ptag">' + escapeHtml(p.tag) + '</span>' +
             '</button>';
           }).join('');
+          var routeLine = selectedMapPinIdx > 0
+            ? '<line x1="' + mePin.x + '" y1="' + mePin.y + '" x2="' + pin.x + '" y2="' + pin.y + '" stroke="#E2B04A" stroke-width="1.3" stroke-dasharray="2.4 1.8" stroke-linecap="round"/>'
+            : '';
           bodyHtml =
             '<div class="p-gmap">' +
-              '<div class="p-gsearch"><span>⌕ Tìm địa bàn, Phó Bản…</span><span style="color:var(--gold);font-weight:700;">GPS</span></div>' +
-              '<svg class="p-groad" viewBox="0 0 300 320" preserveAspectRatio="none">' +
-                '<path d="M0 95 Q110 85 160 150 T300 220" stroke="#1E2538" stroke-width="10" fill="none"/>' +
-                '<path d="M70 0 L95 160 L60 320" stroke="#1B2233" stroke-width="7" fill="none"/>' +
-                '<path d="M225 0 L195 170 L250 320" stroke="#1B2233" stroke-width="6" fill="none"/>' +
-                '<path d="M90 164 Q150 135 212 108" stroke="#E2B04A" stroke-width="2.5" stroke-dasharray="5 4" fill="none"/>' +
-              '</svg>' +
-              pinsHtml +
+              '<div class="p-gcanvas">' +
+                '<div class="p-gsearch"><span>⌕ Tìm địa bàn, Phó Bản…</span><span style="color:var(--gold);font-weight:700;">GPS</span></div>' +
+                '<svg class="p-groad" viewBox="0 0 100 100" preserveAspectRatio="none">' +
+                  '<path d="M0 32 Q42 28 58 55 T100 72" stroke="#1E2538" stroke-width="3.4" fill="none"/>' +
+                  '<path d="M26 0 L32 66 L22 100" stroke="#1B2233" stroke-width="2.6" fill="none"/>' +
+                  '<path d="M76 0 L70 55 L74 100" stroke="#1B2233" stroke-width="2.4" fill="none"/>' +
+                  routeLine +
+                '</svg>' +
+                pinsHtml +
+              '</div>' +
               '<div class="p-gsheet">' +
                 '<div class="p-ghandle"></div>' +
                 '<div style="font-size:0.8rem;font-weight:700;color:#FAF6EE;">' + escapeHtml(pin.name) + '</div>' +
@@ -2555,6 +2705,9 @@
           if (currentPhoneApp === 'chat' && activeChatThread) {
             activeChatThread = null;
             renderPhoneApp();
+          } else if (currentPhoneApp === 'call' && callState !== 'idle') {
+            callState = 'idle';
+            renderPhoneApp();
           } else {
             openPhoneApp('home');
           }
@@ -2570,9 +2723,74 @@
         var quickCall = document.getElementById('phoneQuickCallBtn');
         if (quickCall) {
           quickCall.addEventListener('click', function () {
-            openPhoneApp('call');
+            var th = CHAT_THREADS.filter(function (x) { return x.id === activeChatThread; })[0];
+            if (th) {
+              startCallWith({ name: th.name, sub: th.sub, av: th.av });
+            } else {
+              openPhoneApp('call');
+            }
           });
         }
+
+        stage.querySelectorAll('[data-call-tab]').forEach(function (el) {
+          el.addEventListener('click', function () {
+            callSubTab = el.getAttribute('data-call-tab');
+            renderPhoneApp();
+          });
+        });
+
+        stage.querySelectorAll('[data-call-idx]').forEach(function (el) {
+          el.addEventListener('click', function () {
+            var c = CALL_RECENTS[Number(el.getAttribute('data-call-idx'))];
+            startCallWith(c);
+          });
+        });
+
+        stage.querySelectorAll('[data-dial-key]').forEach(function (el) {
+          el.addEventListener('click', function () {
+            if (dialNumber.length < 12) {
+              dialNumber += el.getAttribute('data-dial-key');
+              renderPhoneApp();
+            }
+          });
+        });
+
+        var dialCallBtn = document.getElementById('dialCallBtn');
+        if (dialCallBtn) {
+          dialCallBtn.addEventListener('click', function () {
+            startCallWith({ name: dialNumber || '00-13-44', sub: 'Đường dây Âm Mạng', av: '☎' });
+          });
+        }
+
+        var dialClearBtn = document.getElementById('dialClearBtn');
+        if (dialClearBtn) {
+          dialClearBtn.addEventListener('click', function () {
+            dialNumber = '';
+            renderPhoneApp();
+          });
+        }
+
+        stage.querySelectorAll('[data-wact]').forEach(function (el) {
+          el.addEventListener('click', function () {
+            var act = el.getAttribute('data-wact');
+            if (act === 'burn') {
+              openPhoneApp('burner');
+            } else {
+              walletAction = walletAction === act ? null : act;
+              renderPhoneApp();
+            }
+          });
+        });
+
+        stage.querySelectorAll('[data-do-tx]').forEach(function (el) {
+          el.addEventListener('click', function () {
+            var parts = el.getAttribute('data-do-tx').split('|');
+            walletLogs.unshift({ label: parts[0], amt: parts[1] });
+            walletAction = null;
+            showToast('Ví Âm Kim: ' + parts[0] + ' (' + parts[1] + ')');
+            renderPhoneApp();
+          });
+        });
 
         stage.querySelectorAll('[data-map-pin]').forEach(function (el) {
           el.addEventListener('click', function () {
