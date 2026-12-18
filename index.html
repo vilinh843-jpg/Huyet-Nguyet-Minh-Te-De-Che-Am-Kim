@@ -1402,6 +1402,45 @@
 
     .p-furnace { padding: 14px; border-radius: 14px; background: radial-gradient(circle at 50% 0%, rgba(45, 212, 191, 0.26), #0E1418 75%); border: 1px solid var(--incense-border); text-align: center; }
 
+    .p-clist { display: flex; flex-direction: column; flex: 1; overflow-y: auto; }
+    .p-crow {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 11px 13px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-align: left;
+      cursor: pointer;
+      color: var(--text-primary);
+      transition: background var(--ease);
+    }
+    .p-crow:hover { background: rgba(255, 255, 255, 0.04); }
+    .p-cav {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--crimson), var(--gold));
+      color: #09080C;
+      font-weight: 700;
+      font-size: 0.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .p-cav--v { background: linear-gradient(135deg, #8B5CF6, var(--crimson)); color: #FAF6EE; }
+    .p-cav--t { background: linear-gradient(135deg, var(--incense), #1E3A8A); color: #FAF6EE; }
+    .p-cav--g { background: linear-gradient(135deg, #4B5563, #1F2937); color: #E2DFEC; }
+    .p-cinfo { flex: 1; min-width: 0; }
+    .p-ctop { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; }
+    .p-ctop strong { font-size: 0.78rem; color: #FAF6EE; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .p-ctop span { font-size: 0.62rem; color: var(--text-muted); font-family: var(--font-mono); flex-shrink: 0; }
+    .p-cprev { font-size: 0.7rem; color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+    .p-cdot { width: 8px; height: 8px; border-radius: 50%; background: #FF2E4C; flex-shrink: 0; }
+
     @media (max-width: 860px) {
       .phone-showcase { grid-template-columns: 1fr; }
     }
@@ -1528,12 +1567,6 @@
           <span class="tab-num">06</span> Chuyển Sinh
         </button>
       </nav>
-
-      <div class="rail-ledger" aria-label="Tóm tắt xuất thân đang chọn">
-        <div class="rail-ledger-label">Hắc Phiếu Đang Chọn</div>
-        <div class="rail-ledger-val" id="railBalance">500.000 MT</div>
-        <div class="rail-ledger-sub" id="railTier">Tiểu Tài Phiệt Âm Tệ · AnyPOV</div>
-      </div>
     </aside>
 
     <!-- RIGHT WORKSPACE -->
@@ -2093,8 +2126,68 @@
       var currentOriginIdx = 1;
       var currentSimMode = 'money';
       var currentPhoneApp = 'home';
+      var activeChatThread = null;
       var callState = 'ringing';
       var selectedMapPinIdx = 1;
+
+      var CHAT_THREADS = [
+        {
+          id: 'kmn',
+          av: 'MN',
+          avCls: '',
+          name: 'Kiều Mạn Như',
+          sub: 'Môi Giới Chợ Đen',
+          time: '22:18',
+          unread: true,
+          preview: 'Cửa phụ Khách Sạn Tầng 13 vừa mở ở ngã tư…',
+          messages: [
+            { from: 'them', text: 'Cửa phụ Khách Sạn Tầng 13 vừa mở ở ngã tư phía Đông cách đây 20 phút.', time: '22:16' },
+            { from: 'them', text: 'Đi săn một mẻ Minh Tệ lớn hay đứng ngoài thu phí bảo kê? Chia 8/2 nhé.', time: '22:17' },
+            { from: 'me', text: 'Đang tới. Chuẩn bị sẵn bản đồ tầng 13.', time: '22:18 · Đã xem' }
+          ]
+        },
+        {
+          id: 'tvk',
+          av: 'VK',
+          avCls: 'p-cav--v',
+          name: 'Tạ Vô Khuyết',
+          sub: 'Quỷ Vương · Chợ Đêm',
+          time: '22:12',
+          unread: true,
+          preview: 'Lầu trà Vô Diện còn giữ một vị trí bàn VIP.',
+          messages: [
+            { from: 'them', text: 'Lầu trà Vô Diện còn giữ một vị trí bàn VIP trên tầng hai.', time: '22:11' },
+            { from: 'them', text: 'Nếu trong túi có đủ Minh Tệ — hoặc thứ gì thú vị hơn tiền giấy — thì bước lên.', time: '22:12' }
+          ]
+        },
+        {
+          id: 'tyl',
+          av: 'YL',
+          avCls: 'p-cav--t',
+          name: 'Thẩm Yếm Ly',
+          sub: 'Giám Đốc Ngân Hàng Âm Phủ',
+          time: '21:58',
+          unread: false,
+          preview: 'Hạn mức 5.000.000 MT của quý khách đã duyệt.',
+          messages: [
+            { from: 'them', text: 'Chào quý khách. Hạn mức vay 5.000.000 MT đã được duyệt sẵn tại Ngân Hàng Âm Phủ.', time: '21:58' },
+            { from: 'them', text: 'Nếu không muốn trả lãi 20%/tuần, quý khách có thể ký phụ lục Khế Ước Thân Xác tại văn phòng riêng của tôi.', time: '21:58' }
+          ]
+        },
+        {
+          id: 'unk',
+          av: '13',
+          avCls: 'p-cav--g',
+          name: 'Số lạ · 00-13-44',
+          sub: 'Đường dây không xác định',
+          time: '21:40',
+          unread: false,
+          preview: '[Cảnh báo] Chuyến tàu 00:44 sắp vào ga…',
+          messages: [
+            { from: 'them', text: '[ÂM MẠNG] Đừng mang tiền lẻ sai mệnh giá 2.000 MT khi bước lên Chuyến Tàu 00:44.', time: '21:40' }
+          ]
+        }
+      ];
 
       var MAP_PINS = [
         { name: 'Chợ Đêm Vô Diện (Vị trí của bạn)', dist: '0 m · Đang đứng tại đây', info: 'Quỷ Vương Tạ Vô Khuyết · An toàn nếu có Minh Tệ', left: '30%', top: '52%', cls: 'p-pdot--me', tag: 'Bạn · Chợ Đêm' },
@@ -2274,6 +2367,7 @@
 
       function openPhoneApp(app) {
         currentPhoneApp = app;
+        if (app !== 'chat') activeChatThread = null;
         renderPhoneApp();
       }
 
@@ -2325,14 +2419,39 @@
         };
 
         var bodyHtml = '';
+        var navTitle = titles[currentPhoneApp] || 'Âm Cơ';
+        var backLabel = '‹ Trang chủ';
+        var rightAction = '<span style="width:54px;"></span>';
+
         if (currentPhoneApp === 'chat') {
-          bodyHtml =
-            '<div class="p-app-body">' +
-              '<div class="p-bubble"><strong>Kiều Mạn Như:</strong> Cửa phụ Khách Sạn Tầng 13 vừa mở ở ngã tư phía Đông. Đi săn hay đứng ngoài thu thuế?<span class="p-cmeta">22:16</span></div>' +
-              '<div class="p-bubble"><strong>Tạ Vô Khuyết:</strong> Lầu trà Vô Diện còn giữ một vị trí bàn VIP. Mang đủ Minh Tệ thì lên.<span class="p-cmeta">22:17</span></div>' +
-              '<div class="p-bubble p-bubble--me">Đang tới. Chuẩn bị sẵn danh sách cổ vật cấp S.<span class="p-cmeta">22:18 · Đã xem</span></div>' +
-            '</div>' +
-            '<div class="p-compose"><span class="p-cbox">Nhắn tin Âm Tín…</span><span class="p-csend">➤</span></div>';
+          if (!activeChatThread) {
+            bodyHtml = '<div class="p-clist">' + CHAT_THREADS.map(function (t) {
+              return '<button type="button" class="p-crow" data-open-thread="' + t.id + '">' +
+                '<span class="p-cav ' + t.avCls + '">' + escapeHtml(t.av) + '</span>' +
+                '<span class="p-cinfo">' +
+                  '<span class="p-ctop"><strong>' + escapeHtml(t.name) + '</strong><span>' + escapeHtml(t.time) + '</span></span>' +
+                  '<span class="p-cprev">' + escapeHtml(t.preview) + '</span>' +
+                '</span>' +
+                (t.unread ? '<span class="p-cdot"></span>' : '') +
+              '</button>';
+            }).join('') + '</div>';
+          } else {
+            var th = CHAT_THREADS.filter(function (x) { return x.id === activeChatThread; })[0] || CHAT_THREADS[0];
+            th.unread = false;
+            navTitle = '● ' + th.name;
+            backLabel = '‹ Âm Tín';
+            rightAction = '<button type="button" class="p-back-btn" id="phoneQuickCallBtn" style="color:var(--incense);padding:2px 0 2px 6px;" title="Gọi nhanh">☎</button>';
+            bodyHtml =
+              '<div class="p-app-body">' +
+                th.messages.map(function (m) {
+                  return '<div class="p-bubble ' + (m.from === 'me' ? 'p-bubble--me' : '') + '">' +
+                    escapeHtml(m.text) +
+                    '<span class="p-cmeta">' + escapeHtml(m.time) + '</span>' +
+                  '</div>';
+                }).join('') +
+              '</div>' +
+              '<div class="p-compose"><span class="p-cbox">Nhắn tin cho ' + escapeHtml(th.name) + '…</span><span class="p-csend">➤</span></div>';
+          }
         } else if (currentPhoneApp === 'call') {
           var statusLine = callState === 'answered'
             ? 'ĐANG KẾT NỐI · 00:14 — "Ghế VIP trống rồi, con bạc nhỏ."'
@@ -2425,16 +2544,35 @@
         stage.innerHTML =
           '<div class="p-app-full">' +
             '<div class="p-app-nav">' +
-              '<button type="button" class="p-back-btn" id="phoneBackBtn">‹ Trang chủ</button>' +
-              '<span class="p-app-title">' + escapeHtml(titles[currentPhoneApp] || 'Âm Cơ') + '</span>' +
-              '<span style="width:54px;"></span>' +
+              '<button type="button" class="p-back-btn" id="phoneBackBtn">' + escapeHtml(backLabel) + '</button>' +
+              '<span class="p-app-title">' + escapeHtml(navTitle) + '</span>' +
+              rightAction +
             '</div>' +
             bodyHtml +
           '</div>';
 
         document.getElementById('phoneBackBtn').addEventListener('click', function () {
-          openPhoneApp('home');
+          if (currentPhoneApp === 'chat' && activeChatThread) {
+            activeChatThread = null;
+            renderPhoneApp();
+          } else {
+            openPhoneApp('home');
+          }
         });
+
+        stage.querySelectorAll('[data-open-thread]').forEach(function (el) {
+          el.addEventListener('click', function () {
+            activeChatThread = el.getAttribute('data-open-thread');
+            renderPhoneApp();
+          });
+        });
+
+        var quickCall = document.getElementById('phoneQuickCallBtn');
+        if (quickCall) {
+          quickCall.addEventListener('click', function () {
+            openPhoneApp('call');
+          });
+        }
 
         stage.querySelectorAll('[data-map-pin]').forEach(function (el) {
           el.addEventListener('click', function () {
@@ -2470,8 +2608,6 @@
         var name = document.getElementById('f-name').value.trim() || 'Vô Danh';
         document.getElementById('bnAmount').textContent = origin.mt;
         document.getElementById('bnTier').textContent = origin.tier + ' · ' + name;
-        document.getElementById('railBalance').textContent = origin.mt;
-        document.getElementById('railTier').textContent = origin.tier + ' · AnyPOV';
       }
 
       function buildXmlString() {
