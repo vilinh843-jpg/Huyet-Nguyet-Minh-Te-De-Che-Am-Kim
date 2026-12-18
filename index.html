@@ -1639,7 +1639,6 @@
           <span><span class="ticker-dot" aria-hidden="true"></span><strong id="tickerEraLabel">NĂM THỨ 1 · THÁNG 6</strong></span>
           <span>SÚNG ĐẠN: <strong>VÔ HIỆU</strong></span>
           <span id="tickerRuleLabel">LUẬT HẠN CHẾ: <strong>100% HIỆU LỰC</strong></span>
-          <span>TUỔI NGƯỜI CHƠI: <strong>ĐỂ MỞ (TRƯỞNG THÀNH)</strong></span>
         </div>
         <span>SWITCH 2 CHIỀU · 8 NHÂN VẬT NAM &amp; NỮ</span>
       </div>
@@ -1850,9 +1849,9 @@
                   </select>
                 </div>
                 <div class="field">
-                  <label for="f-age">Độ tuổi trưởng thành (tùy chọn)</label>
-                  <input id="f-age" type="text" placeholder="Để trống = để mở (trưởng thành)" value="" />
-                  <small>Mặc định luôn để mở (trưởng thành) — chỉ nhập nếu bạn muốn cố định.</small>
+                  <label for="f-age">Độ tuổi (tùy chọn)</label>
+                  <input id="f-age" type="text" placeholder="Để trống nếu không muốn đặt tuổi" value="" />
+                  <small>Nếu nhập dưới 18 tuổi, chế độ thân mật 18+ sẽ tự động tắt về cốt truyện thuần túy.</small>
                 </div>
                 <div class="field">
                   <label for="f-pronouns">Cách xưng hô</label>
@@ -2027,7 +2026,7 @@
       </main>
 
       <footer>
-        <strong>Huyết Nguyệt Minh Tệ — Đế Chế Âm Kim</strong> · Sổ Cái &amp; Cẩm Nang Thế Giới Mở (AnyPOV · Tuổi trưởng thành mở · Switch 2 chiều).
+        <strong>Huyết Nguyệt Minh Tệ — Đế Chế Âm Kim</strong> · Sổ Cái &amp; Cẩm Nang Thế Giới Mở (AnyPOV · Switch 2 chiều).
       </footer>
     </div>
   </div>
@@ -2833,7 +2832,7 @@
         var name = document.getElementById('f-name').value.trim() || 'Chưa đặt tên';
         var gender = document.getElementById('f-gender').value.trim() || 'Tự do (AnyPOV)';
         var rawAge = document.getElementById('f-age').value.trim();
-        var age = rawAge ? rawAge : 'để mở (trưởng thành)';
+        var ageAttr = rawAge ? ' age="' + escapeXml(rawAge) + '"' : '';
         var pronouns = document.getElementById('f-pronouns').value.trim() || 'tôi - ngài / anh / cô';
         var look = document.getElementById('f-look').value.trim() || 'Tự mô tả trong cảnh';
         var traits = document.getElementById('f-traits').value.trim() || 'Bình tĩnh, sắc sảo, thực dụng';
@@ -2843,7 +2842,7 @@
 
         return [
           '<user_profile>',
-          '  <player name="' + escapeXml(name) + '" gender="' + escapeXml(gender) + '" age="' + escapeXml(age) + '" pronouns="' + escapeXml(pronouns) + '" />',
+          '  <player name="' + escapeXml(name) + '" gender="' + escapeXml(gender) + '"' + ageAttr + ' pronouns="' + escapeXml(pronouns) + '" />',
           '  <origin tier="' + escapeXml(origin.tier) + '" starting_minh_te="' + escapeXml(origin.mt) + '" starting_asset="' + escapeXml(origin.asset) + '" />',
           '  <appearance look="' + escapeXml(look) + '" traits="' + escapeXml(traits) + '" />',
           '  <dynamic switch_preference="' + escapeXml(switchPref) + '" target_factions="' + escapeXml(target) + '" />',
@@ -2942,7 +2941,7 @@
             document.getElementById('f-target').value = p.target;
             document.getElementById('f-secret').value = p.secret;
             updateXmlPreview();
-            showToast('Đã nạp hồ sơ mẫu ' + p.name + ' (tuổi trưởng thành để mở).');
+            showToast('Đã nạp hồ sơ mẫu ' + p.name + '.');
           });
         });
 
